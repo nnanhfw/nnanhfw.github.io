@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ngọc Anh · Automation portfolio</title>
+<meta name="claude:search" content="A bilingual (English and Vietnamese) portfolio for a business automation and AI workflow builder, with an animated workflow diagram and live terminal log in the hero, project cards with node-flow diagrams, and a live in-browser invoice demo on sample data. Warm off-white with indigo accents, light and dark mode. Also called a résumé site or case study page.">
+<meta name="description" content="Business automation and AI workflows for SMEs: invoice export, sales ledger, AI-assisted reporting. Case studies and a live demo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>try{const t=localStorage.getItem('pf-theme');if(t)document.documentElement.dataset.theme=t;const l=localStorage.getItem('pf-lang');if(l)document.documentElement.lang=l}catch(e){}</script>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#edece6,#101013);--sf:light-dark(#f7f6f1,#18181d);--sf2:light-dark(#e4e2da,#202027);--ink:light-dark(#151515,#ededf0);--mute:light-dark(#66655f,#9b9ba6);--line:light-dark(#d9d7ce,#2b2b33);
+--acc:light-dark(#5457e8,#8f91ff);--accs:light-dark(#e2e2fa,#25264a);--ok:light-dark(#1f9d6b,#43d39a);--warn:light-dark(#c2410c,#fb923c);
+--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--head:"Be Vietnam Pro",system-ui,sans-serif;--r:18px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--head);line-height:1.08;margin:0;letter-spacing:-.015em}
+p{margin:0 0 12px}
+a{color:inherit}
+:root[lang=en] .v,:root[lang=vi] .e{display:none}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:max(20px,4vw)}
+.band{padding-block:clamp(56px,8vw,110px)}
+.lbl{font:500 13px var(--mono);color:var(--acc);margin-bottom:10px;display:block}
+h2{font-size:clamp(32px,4.4vw,50px);margin-bottom:14px}
+h2 em{font-style:normal;color:var(--acc)}
+.sub{color:var(--mute);max-width:62ch;font-size:17px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--bg);font:600 15px Inter,system-ui,sans-serif;text-decoration:none;border:1px solid var(--ink);cursor:pointer;transition:transform .15s,opacity .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:var(--sf);color:var(--ink);border-color:var(--line)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:var(--r)}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+#prog{position:fixed;top:0;left:0;height:2px;width:0;background:var(--acc);z-index:20}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+header.sc{border-bottom-color:var(--line)}
+header .wrap{display:flex;align-items:center;gap:14px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 16px var(--head);margin-right:auto}
+.logo i{width:32px;height:32px;border-radius:9px;background:var(--acc);color:#fff;display:grid;place-items:center;font:700 13px var(--head);font-style:normal}
+nav{display:flex;gap:2px}
+nav a{font:500 13px var(--mono);text-transform:uppercase;color:var(--mute);text-decoration:none;padding:10px 10px;border-radius:8px}
+nav a:hover{color:var(--ink)}
+nav a.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--acc)}
+.tg{display:flex;align-items:center;gap:6px}
+.ic{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--sf);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.ic svg{width:18px;height:18px}
+#lang{display:flex;border:1px solid var(--line);background:var(--sf);border-radius:999px;padding:3px;cursor:pointer;font:500 12px var(--mono);color:var(--ink)}
+#lang span{min-width:34px;height:32px;display:grid;place-items:center;border-radius:999px}
+:root[lang=en] #lang .le,:root[lang=vi] #lang .lv{background:var(--ink);color:var(--bg)}
+.sun{display:none}:root[data-theme=dark] .sun{display:block}:root[data-theme=dark] .moon{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sun{display:block}:root:not([data-theme=light]) .moon{display:none}}
+@media(max-width:900px){nav{display:none}}
+</style>
+<div id="prog"></div>
+<header id="hd"><div class="wrap">
+  <a class="logo" href="#top"><i>NA</i>Ngọc Anh</a>
+  <nav aria-label="Sections">
+    <a href="#work"><span class="e">Projects</span><span class="v">Dự án</span></a>
+    <a href="#demo">Demo</a>
+    <a href="#build"><span class="e">What I build</span><span class="v">Mình làm gì</span></a>
+    <a href="#how"><span class="e">Approach</span><span class="v">Cách làm</span></a>
+    <a href="#contact"><span class="e">Contact</span><span class="v">Liên hệ</span></a>
+  </nav>
+  <div class="tg">
+    <button id="lang" type="button" aria-label="Language / Ngôn ngữ"><span class="le">EN</span><span class="lv">VI</span></button>
+    <button id="theme" class="ic" type="button" aria-label="Light or dark mode"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+</div></header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,56px);align-items:center;padding-block:clamp(40px,6vw,84px)}
+.avail{display:inline-flex;align-items:center;gap:10px;font-size:15px;color:var(--mute);margin-bottom:22px}
+.avail i{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 var(--ok);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.hero h1{font-size:clamp(38px,5.4vw,64px);margin-bottom:20px}
+.hero h1 .rot{display:block;color:var(--acc);min-height:2.2em}
+.hero h1 .rot::after{content:"";display:inline-block;width:3px;height:.9em;background:var(--acc);margin-left:4px;vertical-align:-.08em;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.lede{font-size:18px;color:var(--mute);max-width:52ch}
+.lede b{color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.win{background:var(--sf);border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 60px -30px rgba(20,20,40,.25);overflow:hidden}
+.wbar{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid var(--line);font:500 12.5px var(--mono);color:var(--mute)}
+.wbar i{width:10px;height:10px;border-radius:50%;background:var(--sf2)}
+.wbar b{margin-left:auto;color:var(--ok);font-weight:500;display:flex;align-items:center;gap:6px}
+.wbar b::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.wbar span{margin-left:8px}
+.fw{overflow-x:auto}
+#flow{display:block;width:100%;min-width:500px;height:auto;padding:10px 12px 0}
+#flow .n rect{fill:var(--sf);stroke:var(--line);stroke-width:1.2}
+#flow .n.core rect{fill:var(--accs);stroke:var(--acc)}
+#flow .n.hum rect{stroke:var(--ok);stroke-dasharray:4 3}
+#flow .n text{font:600 12px Inter,sans-serif;fill:var(--ink)}
+#flow .n text.s{font:400 9.5px var(--mono);fill:var(--mute)}
+#flow path.w{fill:none;stroke:var(--acc);stroke-opacity:.45;stroke-width:1.4}
+#flow circle.pk{fill:var(--acc)}
+#flow .n.lit rect{stroke:var(--acc);stroke-width:2}
+.term{border-top:1px dashed var(--line);margin:8px 18px 0;padding:12px 0 16px;font:12.5px/1.75 var(--mono);color:var(--mute);min-height:150px}
+.term div{white-space:pre-wrap}
+.term .ok{color:var(--ok)}.term .ac{color:var(--acc)}.term .wa{color:var(--warn)}
+.term .cur::after{content:"▍";color:var(--acc);animation:blink 1s steps(2) infinite}
+@media(max-width:900px){.hero{grid-template-columns:1fr}}
+@media(max-width:520px){.wbar span{display:none}}
+</style>
+<section class="wrap hero" id="top">
+  <div>
+    <div class="avail"><i></i><span class="e">Open to remote automation work</span><span class="v">Sẵn sàng nhận việc automation từ xa</span></div>
+    <h1><span class="e">I build business tools that</span><span class="v">Mình xây công cụ vận hành để</span><span class="rot" id="rot"></span></h1>
+    <p class="lede"><span class="e">Internal accountant turned <b>automation builder</b> at a family business with eight lines of trade. I design the rules, build with AI and <b>keep a person in the loop</b> wherever money is involved.</span><span class="v">Từ kế toán nội bộ thành <b>người xây hệ thống tự động</b> cho doanh nghiệp gia đình 8 mảng. Mình thiết kế quy tắc, build cùng AI và <b>luôn giữ người duyệt</b> ở mọi bước liên quan đến tiền.</span></p>
+    <div class="cta"><a class="btn" href="#work"><span class="e">See my work</span><span class="v">Xem dự án</span> →</a><a class="btn ghost" href="#demo"><span class="e">Run the live demo</span><span class="v">Chạy thử demo</span></a></div>
+  </div>
+  <div class="win" aria-label="Animated example of the invoice workflow">
+    <div class="wbar"><i></i><i></i><i></i><span>invoice-export.workflow</span><b>sample run</b></div>
+    <div class="fw"><svg id="flow" viewBox="0 0 560 220" role="img" aria-label="Bank statement and sales feed a rules engine, which writes an import file and sends it for human approval">
+      <g class="n" id="n1"><rect x="10" y="28" width="132" height="48" rx="10"/><text x="24" y="50">Bank statement</text><text class="s" x="24" y="66">xlsx · 2 formats</text></g>
+      <g class="n" id="n2"><rect x="10" y="142" width="132" height="48" rx="10"/><text x="24" y="164">Sales notes</text><text class="s" x="24" y="180">stock · prices</text></g>
+      <g class="n core" id="n3"><rect x="212" y="84" width="136" height="52" rx="12"/><text x="228" y="107">Rules engine</text><text class="s" x="228" y="124">dedupe · allocate</text></g>
+      <g class="n" id="n4"><rect x="418" y="28" width="132" height="48" rx="10"/><text x="432" y="50">Import file</text><text class="s" x="432" y="66">accounting layout</text></g>
+      <g class="n hum" id="n5"><rect x="418" y="142" width="132" height="48" rx="10"/><text x="432" y="164">Human approval</text><text class="s" x="432" y="180">before e-invoice</text></g>
+      <path class="w" id="p1" d="M142 52 C180 52 180 100 212 104"/>
+      <path class="w" id="p2" d="M142 166 C180 166 180 120 212 116"/>
+      <path class="w" id="p3" d="M348 104 C384 100 384 52 418 52"/>
+      <path class="w" id="p4" d="M348 116 C384 120 384 166 418 166"/>
+      <circle class="pk" r="4"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+      <circle class="pk" r="4"><animateMotion dur="2.4s" begin=".8s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
+      <circle class="pk" r="4"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle>
+      <circle class="pk" r="4"><animateMotion dur="2.4s" begin="1.8s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle>
+    </svg></div>
+    <div class="term" id="term" aria-live="off"></div>
+  </div>
+</section>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.stat{padding:22px}
+.stat .num{font:700 clamp(34px,4vw,46px)/1 var(--head)}
+.stat .num small{font-size:.55em;color:var(--acc);margin-left:2px}
+.stat p{margin:10px 0 0;color:var(--mute);font-size:14.5px}
+@media(max-width:860px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="wrap" aria-label="Key numbers">
+  <div class="stats">
+    <div class="card stat reveal"><div class="num"><span data-c="70">70</span>→<span data-c="15">15</span><small>min</small></div><p><span class="e">daily invoice prep after the rebuild, a person still approves every invoice</span><span class="v">chuẩn bị hóa đơn mỗi ngày sau khi làm lại, vẫn có người duyệt từng hóa đơn</span></p></div>
+    <div class="card stat reveal"><div class="num"><span data-c="250">250</span><small>+</small></div><p><span class="e">sales transactions a day, most first written by hand</span><span class="v">giao dịch bán hàng mỗi ngày, phần lớn ghi tay trước</span></p></div>
+    <div class="card stat reveal"><div class="num"><span data-c="8">8</span></div><p><span class="e">business lines: farm, fruit retail and wholesale, restaurant, wedding hall, karaoke, billiards, cafe, pool</span><span class="v">mảng: trang trại, nông sản buôn/lẻ, nhà hàng, hội trường, karaoke, bi-a, cafe, bể bơi</span></p></div>
+    <div class="card stat reveal"><div class="num"><span data-c="9">9</span></div><p><span class="e">linked ledgers in the sales app: orders, stock, cash, receivables and more</span><span class="v">sổ liên kết trong app bán hàng: đơn, kho, quỹ, công nợ…</span></p></div>
+  </div>
+</section>
+
+<style>
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:34px}
+.sv{padding:24px;position:relative;transition:transform .2s,border-color .2s}
+.sv:hover{transform:translateY(-3px);border-color:var(--acc)}
+.sv .k{position:absolute;top:18px;right:20px;font:500 12px var(--mono);color:var(--mute)}
+.sv .ico{width:44px;height:44px;border-radius:12px;background:var(--accs);color:var(--acc);display:grid;place-items:center;margin-bottom:18px}
+.sv .ico svg{width:22px;height:22px}
+.sv h3{font-size:19px;margin-bottom:8px}
+.sv p{color:var(--mute);font-size:15px;margin:0}
+@media(max-width:900px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.svc{grid-template-columns:1fr}}
+</style>
+<section class="band wrap" id="build">
+  <span class="lbl">// <span class="e">what I build</span><span class="v">mình làm gì</span></span>
+  <h2><span class="e">Back-office work, <em>automated</em> carefully.</span><span class="v">Việc văn phòng, <em>tự động hóa</em> cẩn thận.</span></h2>
+  <p class="sub"><span class="e">Everything below I have built and run inside a real business, not as a tutorial.</span><span class="v">Mọi thứ dưới đây mình đã xây và chạy trong doanh nghiệp thật, không phải bài tập.</span></p>
+  <div class="svc" id="svc"></div>
+</section>
+
+<style>
+.proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:34px}
+.pj{overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.pj:hover{transform:translateY(-3px);box-shadow:0 24px 50px -30px rgba(20,20,40,.35)}
+.pj .top{position:relative;background:var(--sf2);padding:52px 16px 34px;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px}
+.pj .top .st{position:absolute;top:14px;left:14px;font:500 11.5px var(--mono);padding:4px 10px;border-radius:999px;background:var(--sf);border:1px solid var(--line)}
+.pj .top .st.live{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
+.pj .top .st.wip{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 45%,transparent)}
+.chip{font:600 12.5px Inter,sans-serif;padding:8px 12px;border-radius:10px;background:var(--sf);border:1px solid var(--line);box-shadow:0 2px 0 var(--line)}
+.chip.c{background:var(--accs);border-color:var(--acc)}
+.chip.h{border-style:dashed;border-color:var(--ok)}
+.ar{color:var(--acc);font-size:13px}
+.pj .bd{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+.stack{font:500 12px var(--mono);color:var(--acc);margin-bottom:10px}
+.pj h3{font-size:22px;margin-bottom:10px}
+.pj .bd>p{color:var(--mute);font-size:15.5px}
+.kpi{display:flex;align-items:baseline;gap:10px;margin:4px 0 14px;font:700 28px var(--head)}
+.kpi small{font:400 13.5px Inter,sans-serif;color:var(--mute)}
+details.more{margin-top:auto;border-top:1px solid var(--line);padding-top:14px}
+details.more summary{cursor:pointer;font-weight:600;font-size:15px;list-style:none;display:flex;align-items:center;gap:6px;min-height:32px}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:"→";transition:transform .2s}
+details.more[open] summary::after{transform:rotate(90deg)}
+.dl{margin-top:12px;display:grid;gap:12px;font-size:15px}
+.dl h4{font:500 12px var(--mono);color:var(--mute);margin-bottom:3px}
+.dl ul{margin:0;padding-left:18px}.dl li{margin:3px 0}
+.log{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;background:var(--bg);border-radius:12px;padding:12px 14px;font-size:14px}
+.log b{font:500 12px var(--mono);color:var(--acc);padding-top:2px}
+@media(max-width:860px){.proj{grid-template-columns:1fr}}
+</style>
+<section class="band wrap" id="work" style="padding-top:0">
+  <span class="lbl">// <span class="e">featured projects</span><span class="v">dự án tiêu biểu</span></span>
+  <h2><span class="e">Real systems, <em>real users</em>.</span><span class="v">Hệ thống thật, <em>người dùng thật</em>.</span></h2>
+  <p class="sub"><span class="e">Company names, customers and money figures are left out on purpose. Where code was written with Claude Code, I wrote the spec, reviewed every diff, tested away from live data and debugged.</span><span class="v">Tên công ty, khách hàng, số tiền được lược bỏ có chủ đích. Phần code viết cùng Claude Code: mình viết đặc tả, đọc mọi diff, thử ngoài dữ liệu thật và tự gỡ lỗi.</span></p>
+  <div class="proj" id="proj"></div>
+</section>
+
+<style>
+.demo .card.sh{padding:clamp(16px,2.4vw,26px)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 16px}
+.steps button{all:unset;cursor:pointer;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:14px;box-sizing:border-box;min-height:44px}
+.steps button b{display:block;font:600 15px var(--head)}
+.steps button small{font:400 11.5px var(--mono);color:var(--mute)}
+.steps button[aria-current=step]{background:var(--accs);border-color:var(--acc)}
+.steps button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.steps button:disabled{cursor:default;opacity:.45}
+.bar2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.note{font:400 13px var(--mono);color:var(--mute)}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;min-height:200px}
+.tbl{overflow-x:auto}
+.panel table{width:100%;border-collapse:collapse;font-size:14px}
+.panel th,.panel td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.panel th{color:var(--mute);font:500 12px var(--mono)}
+.panel td.r,.panel th.r{text-align:right;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font:500 11.5px var(--mono);padding:3px 9px;border-radius:999px;background:var(--sf);border:1px solid var(--line)}
+.tag.q{background:var(--accs);border-color:var(--acc);color:var(--ink)}
+.tag.x{text-decoration:line-through;color:var(--mute)}
+.inv{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.icard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--sf)}
+.icard h4{margin:0 0 6px;font:600 14px var(--mono);display:flex;justify-content:space-between;gap:8px}
+.icard ul{list-style:none;margin:0;padding:0;font-size:13.5px}
+.icard li{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px dashed var(--line)}
+.icard li span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.icard .tot{display:flex;justify-content:space-between;margin-top:8px;font-size:14px;font-weight:600}
+.diff{font:600 11.5px var(--mono);padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.diff.neg{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.sum{display:flex;flex-wrap:wrap;gap:8px 26px;margin:2px 0 14px;font-size:14.5px;color:var(--mute)}
+.sum b{font:700 22px var(--head);color:var(--ink);margin-right:5px}
+.combo{font:400 11.5px var(--mono);color:var(--mute)}
+@media(max-width:600px){.steps small{display:none}}
+</style>
+<section class="band demo" id="demo" style="background:var(--sf);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <span class="lbl">// live demo</span>
+    <h2><span class="e">Run the invoice tool <em>yourself</em>.</span><span class="v">Tự <em>chạy thử</em> tool hóa đơn.</span></h2>
+    <p class="sub"><span class="e">A browser port of the real script's logic, on a made-up fruit catalogue and bank statement. Nothing here is real business data.</span><span class="v">Bản chạy trên trình duyệt, chuyển từ logic của script thật, trên danh mục hoa quả và sao kê giả. Không có dữ liệu kinh doanh thật.</span></p>
+    <div class="card sh" style="background:var(--bg);margin-top:26px">
+      <div class="steps" role="list">
+        <button type="button" id="s1" role="listitem" aria-current="step"><b><span class="e">1 · Import</span><span class="v">1 · Nhập sao kê</span></b><small><span class="e">dedupe, tag by keyword</span><span class="v">lọc trùng, gắn nhãn</span></small></button>
+        <button type="button" id="s2" role="listitem" disabled><b><span class="e">2 · Generate</span><span class="v">2 · Tạo hóa đơn</span></b><small><span class="e">fill lines from stock</span><span class="v">dựng dòng từ kho</span></small></button>
+        <button type="button" id="s3" role="listitem" disabled><b><span class="e">3 · Approve</span><span class="v">3 · Duyệt</span></b><small><span class="e">import rows, numbers continue</span><span class="v">dòng import, số HĐ nối tiếp</span></small></button>
+      </div>
+      <div class="bar2">
+        <button type="button" class="btn" id="go"></button>
+        <button type="button" class="btn ghost" id="reset"><span class="e">New sample day</span><span class="v">Ngày mẫu mới</span></button>
+        <span class="note" id="hint"></span>
+      </div>
+      <div class="panel" id="out" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:34px}
+.pipe{display:grid;gap:10px}
+.ps{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;padding:16px 18px}
+.ps i{font:500 12px var(--mono);font-style:normal;width:44px;height:44px;border-radius:12px;background:var(--accs);color:var(--acc);display:grid;place-items:center}
+.ps b{font:600 16px var(--head);display:block;margin-bottom:2px}
+.ps span{color:var(--mute);font-size:14.5px}
+.stop{padding:20px 22px;margin-bottom:12px}
+.stop h3{font-size:17px;margin-bottom:6px;display:flex;gap:8px;align-items:center}
+.stop h3 small{font:500 11px var(--mono);color:var(--warn);border:1px solid color-mix(in srgb,var(--warn) 45%,transparent);padding:2px 8px;border-radius:999px}
+.stop p{color:var(--mute);font-size:15px;margin:0}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+</style>
+<section class="band wrap" id="how">
+  <span class="lbl">// <span class="e">approach</span><span class="v">cách làm</span></span>
+  <h2><span class="e">Safe before fast. <em>Measured</em> before replaced.</span><span class="v">An toàn trước tốc độ. <em>Đo đạc</em> trước khi thay thế.</span></h2>
+  <div class="two">
+    <div>
+      <h3 style="font-size:20px;margin-bottom:14px"><span class="e">How I debug</span><span class="v">Cách mình gỡ lỗi</span></h3>
+      <div class="pipe" id="pipe"></div>
+    </div>
+    <div>
+      <h3 style="font-size:20px;margin-bottom:14px"><span class="e">What I stopped, and why</span><span class="v">Những gì đã dừng, và vì sao</span></h3>
+      <div id="stops"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px}
+.sk{padding:20px}
+.sk h3{font:500 12px var(--mono);color:var(--acc);margin-bottom:12px}
+.sk div{display:flex;flex-wrap:wrap;gap:6px}
+.sk span.p{font-size:13.5px;padding:5px 11px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+@media(max-width:900px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.skills{grid-template-columns:1fr}}
+</style>
+<section class="band wrap" id="skills" style="padding-top:0">
+  <span class="lbl">// <span class="e">toolkit</span><span class="v">bộ kỹ năng</span></span>
+  <h2><span class="e">Domain first, <em>tools second</em>.</span><span class="v">Nghiệp vụ trước, <em>công cụ sau</em>.</span></h2>
+  <div class="skills" id="sk"></div>
+</section>
+
+<style>
+.ct{padding:clamp(28px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+.ct h2{font-size:clamp(30px,3.8vw,44px)}
+.mail{font:500 clamp(16px,2vw,20px) var(--mono);color:var(--acc);overflow-wrap:anywhere;display:block;margin:14px 0}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+.opts button{font:500 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opts button[aria-pressed=true]{background:var(--accs);border-color:var(--acc)}
+.ct .row{display:flex;flex-wrap:wrap;gap:10px}
+footer{padding:28px 0 40px;color:var(--mute);font:400 13px var(--mono)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+#top-btn{position:fixed;right:18px;bottom:18px;z-index:9;opacity:0;pointer-events:none;transition:opacity .2s}
+#top-btn.on{opacity:1;pointer-events:auto}
+@media(max-width:860px){.ct{grid-template-columns:1fr}}
+</style>
+<section class="band wrap" id="contact" style="padding-top:0">
+  <div class="card ct">
+    <div>
+      <span class="lbl">// <span class="e">contact</span><span class="v">liên hệ</span></span>
+      <h2><span class="e">Have a process that eats <em>hours</em> every week?</span><span class="v">Có quy trình nào đang ngốn <em>hàng giờ</em> mỗi tuần?</span></h2>
+      <p class="sub"><span class="e">Based in Vietnam (UTC+7), open to remote roles and freelance work. Happy to walk through any project live on anonymised data.</span><span class="v">Ở Việt Nam (UTC+7), nhận việc remote và freelance. Sẵn sàng demo trực tiếp bất kỳ dự án nào trên dữ liệu đã ẩn danh.</span></p>
+    </div>
+    <div>
+      <p style="margin:0;font-weight:600"><span class="e">What is it about?</span><span class="v">Bạn cần gì?</span></p>
+      <div class="opts" id="opts">
+        <button type="button" aria-pressed="false" data-t="Invoicing / accounting"><span class="e">Invoicing &amp; accounting</span><span class="v">Hóa đơn &amp; kế toán</span></button>
+        <button type="button" aria-pressed="false" data-t="Spreadsheet automation"><span class="e">Spreadsheet automation</span><span class="v">Tự động hóa bảng tính</span></button>
+        <button type="button" aria-pressed="false" data-t="AI workflow"><span class="e">AI workflow</span><span class="v">Quy trình AI</span></button>
+        <button type="button" aria-pressed="false" data-t="Full-time role"><span class="e">Full-time role</span><span class="v">Vị trí toàn thời gian</span></button>
+      </div>
+      <span class="mail">nnanh.fw@gmail.com</span>
+      <div class="row"><a class="btn" id="send" href="mailto:nnanh.fw@gmail.com"><span class="e">Send an email</span><span class="v">Gửi email</span> →</a><button class="btn ghost" type="button" id="copy"><span class="e">Copy address</span><span class="v">Sao chép địa chỉ</span></button></div>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© 2026 Ngọc Anh</span><span><span class="e">Built by hand with Claude Code · hosted on GitHub Pages</span><span class="v">Tự build cùng Claude Code · chạy trên GitHub Pages</span></span></div></footer>
+<button id="top-btn" class="ic" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script>
+{
+const B=(e,v)=>`<span class="e">${e}</span><span class="v">${v}</span>`;
+const root=document.documentElement,$=id=>document.getElementById(id);
+const I={
+ doc:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+ db:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',
+ scale:'<path d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/>',
+ chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+ chat:'<path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+ grid:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/>'};
+const svc=[
+ ['doc','Invoice &amp; e-invoice prep','Chuẩn bị hóa đơn điện tử','Bank statements in, import-ready invoice lines out, with a human approval step.','Sao kê vào, dòng hóa đơn đúng mẫu import ra, có bước người duyệt.'],
+ ['db','Sales &amp; receivables ledger','Sổ bán hàng &amp; công nợ','A small web app where one sale updates orders, stock, cash and debts together.','App web nhỏ: một đơn bán cập nhật cùng lúc đơn hàng, kho, quỹ, công nợ.'],
+ ['scale','Reconciliation','Đối soát','Matching cash, bank and sales reports, flagging days that do not balance.','Khớp tiền mặt, ngân hàng và báo cáo bán hàng, đánh dấu ngày bị lệch.'],
+ ['chart','AI-assisted reporting','Báo cáo có AI hỗ trợ','Monthly P&amp;L built by agents in separate collect, report and audit sessions.','Lãi lỗ tháng do agent làm, tách phiên thu thập, báo cáo, soát lỗi.'],
+ ['chat','Content with guardrails','Nội dung có rào chắn','AI drafts posts from a brand rulebook; nothing goes out without approval.','AI soạn bài theo bộ quy tắc thương hiệu; không bài nào đăng khi chưa duyệt.'],
+ ['grid','Spreadsheet engineering','Kỹ thuật bảng tính','Lookups, validation and formula patterns that stay fast on large files.','Tra cứu, kiểm tra dữ liệu và cách dùng công thức để file lớn vẫn nhanh.']];
+$('svc').innerHTML=svc.map((s,i)=>`<div class="card sv reveal"><span class="k">0${i+1}</span><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${I[s[0]]}</svg></div><h3>${B(s[1],s[2])}</h3><p>${B(s[3],s[4])}</p></div>`).join('');
+
+const flow=a=>a.map(([t,c])=>`<span class="chip${c?' '+c:''}">${t}</span>`).join('<span class="ar">→</span>');
+const P=[
+ {st:['live','In daily use','Đang dùng hằng ngày'],flow:[['Bank file'],['Rules','c'],['Excel import'],['Approve','h']],stack:'Google Sheets · Apps Script · Excel import',
+  t:['Invoice export automation','Tự động hóa xuất hóa đơn'],kpi:['70′ → 15′','per day','mỗi ngày'],
+  p:['Turns each day\'s bank statement into invoice lines in the accounting software\'s import layout.','Biến sao kê mỗi ngày thành dòng hóa đơn đúng mẫu import của phần mềm kế toán.'],
+  more:`<div><h4>${B('Problem','Vấn đề')}</h4>${B('Every transfer and sale had to become an e-invoice, typed and checked by hand, then re-keyed.','Mỗi khoản chuyển và đơn bán phải thành hóa đơn điện tử, gõ và soát tay, rồi nhập lại.')}</div>
+  <div><h4>${B('What I built','Mình đã làm')}</h4><ul><li>${B('Reads two bank statement formats, skips duplicates, tags known payments by keyword','Đọc 2 định dạng sao kê, bỏ dòng trùng, gắn nhãn khoản đã biết theo từ khóa')}</li><li>${B('Fills invoice lines from stock by priority, wholesale/retail price threshold and a filler item','Dựng dòng hàng từ kho theo ưu tiên, ngưỡng giá sỉ/lẻ và hàng bù')}</li><li>${B('Invoice numbers continue after each saved batch; confirmations before anything destructive','Số hóa đơn nối tiếp sau mỗi lần lưu; hỏi xác nhận trước thao tác xóa')}</li></ul></div>
+  <div><h4>${B('A bug I caught','Một lỗi mình bắt được')}</h4><div class="log"><b>${B('symptom','triệu chứng')}</b><span>${B('Different transfers flagged as duplicates.','Khoản khác nhau bị báo trùng.')}</span><b>${B('cause','nguyên nhân')}</b><span>${B('Duplicate check used the transaction ID alone.','Kiểm trùng chỉ dựa vào ID giao dịch.')}</span><b>${B('fix','cách sửa')}</b><span>${B('Key on ID + date + time; same-second transfers numbered (1), (2).','Khóa theo ID + ngày + giờ; khoản cùng giây đánh số (1), (2).')}</span><b>${B('prevent','phòng tránh')}</b><span>${B('Caught two days after release; a uniqueness key is now in every spec.','Bắt được 2 ngày sau triển khai; khóa chống trùng giờ có trong mọi đặc tả.')}</span></div></div>
+  <div><h4>${B('Next','Tiếp theo')}</h4>${B('Cut the remaining manual steps so the accountant only reviews the final file.','Bớt thao tác tay còn lại để kế toán chỉ duyệt file cuối.')} <a href="#demo">${B('Try the demo','Chạy thử demo')} →</a></div>`},
+ {st:['live','2–3 daily users','2–3 người dùng'],flow:[['Notebook'],['Bulk entry'],['Atomic write','c'],['Cash check','h']],stack:'HTML/JS · Firebase Firestore · Claude Code · Git',
+  t:['Sales ledger web app','Sổ bán hàng web (POS)'],kpi:['9','linked ledgers','sổ liên kết'],
+  p:['One place for orders, receivables, cash, stock and purchases, replacing notebooks and scattered Excel files.','Một nơi cho đơn hàng, công nợ, quỹ, kho, nhập hàng, thay sổ tay và nhiều file Excel rời.'],
+  more:`<div><h4>${B('Design decisions','Quyết định thiết kế')}</h4><ul><li>${B('One sale writes to orders, stock, cash and receivables in a single batch: all saved or nothing saved','Một đơn bán ghi vào đơn hàng, kho, quỹ, công nợ trong một batch: lưu hết hoặc không lưu gì')}</li><li>${B('Posted documents are voided, not deleted','Chứng từ đã ghi thì hủy, không xóa')}</li><li>${B('Bulk entry and an Excel review screen, because the day\'s notebook is entered next morning','Nhập hàng loạt và màn duyệt Excel, vì sổ trong ngày được nhập sáng hôm sau')}</li></ul></div>
+  <div><h4>${B('My role','Vai trò')}</h4>${B('Product owner and builder: gathered bugs from users, wrote specs for Claude Code, reviewed diffs, released.','Chủ sản phẩm kiêm người build: gom lỗi, viết yêu cầu cho Claude Code, đọc diff, phát hành.')}</div>
+  <div><h4>${B('Safety gate before more users','Cổng an toàn trước khi thêm người dùng')}</h4>${B('Sign-up off, per-user roles, no deletes on documents, invoice numbers issued in a transaction, audit fields, separate staging. In progress, tracked item by item.','Tắt đăng ký, phân quyền từng người, chặn xóa chứng từ, cấp số trong transaction, trường ai-làm-lúc-nào, môi trường thử riêng. Đang làm, theo dõi từng mục.')}</div>`},
+ {st:['live','Monthly','Hằng tháng'],flow:[['Chats + sheets'],['Collect'],['Report','c'],['Audit','h']],stack:'Claude skills · Excel · cost allocation',
+  t:['AI workflow for the monthly P&L','Quy trình AI báo cáo lãi lỗ tháng'],kpi:['3','agent sessions','phiên agent'],
+  p:['Farm data from chat messages, photos and spreadsheets becomes a monthly profit report per product line.','Dữ liệu trang trại từ tin nhắn, ảnh, Excel thành báo cáo lãi lỗ tháng theo từng mảng.'],
+  more:`<div><h4>${B('What I built','Mình đã làm')}</h4><ul><li>${B('Collection skill enters data and saves evidence for every number','Skill thu thập nhập liệu và lưu bằng chứng cho từng con số')}</li><li>${B('Report skill only reads; missing data stops the run instead of being guessed','Skill báo cáo chỉ đọc; thiếu dữ liệu thì dừng, không đoán')}</li><li>${B('An independent audit skill re-checks the previous session from saved files','Skill soát lỗi độc lập kiểm lại phiên trước từ file đã lưu')}</li></ul></div>
+  <div><h4>${B('Why split it','Vì sao tách')}</h4>${B('Separation of duties, as in accounting: whoever enters the numbers should not be the one who checks them.','Tách nhiệm vụ như trong kế toán: người nhập số không nên tự kiểm số đó.')}</div>`},
+ {st:['wip','Paused after MVP','Tạm dừng sau MVP'],flow:[['Research'],['AI draft','c'],['Approve','h'],['Schedule']],stack:'Claude skills · Facebook · Zalo',
+  t:['AI marketing assistant','Trợ lý marketing AI'],kpi:['2','brands, one rulebook','thương hiệu, một bộ quy tắc'],
+  p:['Drafts content calendars, captions and video hooks from customer and competitor research.','Soạn lịch đăng, caption, hook video từ nghiên cứu khách hàng và đối thủ.'],
+  more:`<div><h4>${B('Guardrails','Rào chắn')}</h4><ul><li>${B('Every post approved by a person before scheduling','Mọi bài có người duyệt trước khi lên lịch')}</li><li>${B('The AI never answers customers on price, bookings or complaints','AI không trả lời khách về giá, đặt chỗ, khiếu nại')}</li><li>${B('No invented numbers, reviews or promises','Không bịa số liệu, đánh giá hay cam kết')}</li></ul></div>
+  <div><h4>${B('Next','Tiếp theo')}</h4>${B('Run one to two months and measure engagement before building any custom tool.','Chạy 1–2 tháng và đo tương tác trước khi tự code tool.')}</div>`}];
+$('proj').innerHTML=P.map(p=>`<article class="card pj reveal"><div class="top"><span class="st ${p.st[0]}">${B(p.st[1],p.st[2])}</span>${flow(p.flow)}</div><div class="bd"><div class="stack">${p.stack}</div><h3>${B(p.t[0],p.t[1])}</h3><div class="kpi">${p.kpi[0]}<small>${B(p.kpi[1],p.kpi[2])}</small></div><p>${B(p.p[0],p.p[1])}</p><details class="more"><summary>${B('Read the full build','Xem chi tiết')}</summary><div class="dl">${p.more}</div></details></div></article>`).join('');
+
+const pipe=[['Read the error','Đọc lỗi','exactly what and where','chính xác cái gì, ở đâu'],['Reproduce','Tái hiện','make it happen again','làm lỗi xảy ra lần nữa'],['Isolate','Khoanh vùng','data, code, config or permissions','dữ liệu, code, cấu hình hay quyền'],['Hypothesise','Giả thuyết','one specific, testable guess','một phỏng đoán cụ thể, kiểm được'],['Verify &amp; log','Kiểm chứng &amp; ghi','symptom, cause, fix, prevention','triệu chứng, nguyên nhân, cách sửa, phòng tránh']];
+$('pipe').innerHTML=pipe.map((s,i)=>`<div class="card ps reveal"><i>0${i+1}</i><div><b>${B(s[0],s[1])}</b><span>${B(s[2],s[3])}</span></div></div>`).join('');
+const stops=[['OCR for handwritten notebooks','OCR sổ bán hàng viết tay','Checking the AI\'s reading took longer than typing. Replaced with a fast aggregate-entry sheet: 25–30 min a day for all retail and wholesale.','Soát kết quả AI lâu hơn gõ tay. Thay bằng bảng cộng nhập nhanh: 25–30 phút/ngày cho cả lẻ và buôn.'],['Auto-scraping chat groups','Tự động kéo dữ liệu nhóm chat','Pulling messages from a personal account to a computer was a security risk for little gain. Dropped.','Kéo tin nhắn từ tài khoản cá nhân về máy rủi ro bảo mật mà lợi ích ít. Đã bỏ.'],['A slow lookup formula','Công thức tra cứu làm chậm file','A latest-price lookup recalculated the whole file on every entry. Moved to an on-demand formula sheet that pastes values.','Hàm tra giá gần nhất tính lại cả file mỗi lần nhập. Chuyển sang bảng công thức chạy khi cần rồi dán giá trị.']];
+$('stops').innerHTML=stops.map(s=>`<div class="card stop reveal"><h3>${B(s[0],s[1])}<small>${B('stopped','đã dừng')}</small></h3><p>${B(s[2],s[3])}</p></div>`).join('');
+const sk=[['domain','nghiệp vụ',[['Vouchers &amp; e-invoices','Chứng từ, HĐĐT'],['Receivables','Công nợ'],['Cash reconciliation','Đối soát quỹ'],['Inventory','Tồn kho'],['Cost allocation','Phân bổ chi phí'],['P&amp;L reporting','Báo cáo lãi lỗ']]],
+ ['build','xây dựng',[['Google Apps Script'],['HTML / JavaScript'],['Firebase Firestore'],['Git']]],
+ ['ai','ai',[['Claude Code'],['Agent skills &amp; specs','Skill &amp; đặc tả cho agent'],['Human-in-the-loop','Người duyệt'],['Auditable sessions','Phiên soát được']]],
+ ['data','dữ liệu',[['Excel (advanced)','Excel (khá)'],['Google Sheets'],['SQL (basic)','SQL (cơ bản)'],['Accounting imports','Import phần mềm kế toán']]]];
+$('sk').innerHTML=sk.map(g=>`<div class="card sk reveal"><h3>${B('// '+g[0],'// '+g[1])}</h3><div>${g[2].map(x=>`<span class="p">${x[1]?B(x[0],x[1]):x[0]}</span>`).join('')}</div></div>`).join('');
+
+/* language + theme */
+$('lang').onclick=()=>{root.lang=root.lang==='en'?'vi':'en';try{localStorage.setItem('pf-lang',root.lang)}catch(e){}rotReset()};
+$('theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;root.dataset.theme=dark?'light':'dark';try{localStorage.setItem('pf-theme',root.dataset.theme)}catch(e){}};
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(RM)document.getElementById('flow').pauseAnimations();
+
+/* rotating headline */
+const ROT={en:['cut 70 minutes to 15.','keep the books honest.','people actually use.','run while I sleep.'],vi:['rút 70 phút còn 15.','giữ sổ sách minh bạch.','mọi người dùng thật.','tự chạy khi mình ngủ.']};
+let ri=0,ci=0,del=false,rt;const rot=$('rot');
+function tick(){const list=ROT[root.lang]||ROT.en,w=list[ri%list.length];
+  if(RM){rot.textContent=w;return}
+  ci+=del?-1:1;rot.textContent=w.slice(0,ci);
+  let d=del?28:65;if(!del&&ci===w.length){d=2200;del=true}else if(del&&ci===0){del=false;ri++;d=350}
+  rt=setTimeout(tick,d)}
+function rotReset(){clearTimeout(rt);ci=0;del=false;tick()}
+tick();
+
+/* terminal log */
+const LOG=[['ac','$ run invoice-export --day today'],['','> import statement.xlsx … 14 rows'],['ok','✓ 1 duplicate skipped (id + time)'],['','> tag by keyword: 2 known, 1 money out'],['ac','→ 10 payments to invoice'],['','> allocate from stock (priority, price tier, filler)'],['ok','✓ 10 invoices · each within 5,000 đ'],['wa','⏸ waiting for accountant approval']];
+const term=$('term');let li=0,lc=0,nodes=['n1','n2','n3','n3','n3','n3','n4','n5'];
+function tt(){if(RM){term.innerHTML=LOG.map(l=>`<div class="${l[0]}">${l[1]}</div>`).join('');return}
+  if(li>=LOG.length){setTimeout(()=>{term.innerHTML='';li=0;lc=0;document.querySelectorAll('#flow .n').forEach(n=>n.classList.remove('lit'));tt()},3200);return}
+  if(lc===0){const d=document.createElement('div');d.className=LOG[li][0]+' cur';term.appendChild(d);document.querySelectorAll('#flow .n').forEach(n=>n.classList.remove('lit'));$(nodes[li]).classList.add('lit');
+    if(term.children.length>6)term.removeChild(term.firstChild)}
+  const el=term.lastChild,t=LOG[li][1];lc++;el.textContent=t.slice(0,lc);
+  if(lc>=t.length){el.classList.remove('cur');li++;lc=0;setTimeout(tt,520)}else setTimeout(tt,18)}
+tt();
+
+/* count up + reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');
+  e.target.querySelectorAll('[data-c]').forEach(n=>{const to=+n.dataset.c;if(RM||n.dataset.done)return;n.dataset.done=1;let s=null;const step=ts=>{s=s||ts;const k=Math.min(1,(ts-s)/900);n.textContent=Math.round(to*(1-(1-k)**3));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+  io.unobserve(e.target)}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(n=>io.observe(n));
+
+/* nav state, progress, back to top */
+const links=[...document.querySelectorAll('nav a')],hd=$('hd'),prog=$('prog'),tb=$('top-btn');
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+links.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));if(t)so.observe(t)});
+addEventListener('scroll',()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;prog.style.width=(h>0?y/h*100:0)+'%';hd.classList.toggle('sc',y>8);tb.classList.toggle('on',y>900)},{passive:true});
+tb.onclick=()=>scrollTo({top:0});
+
+/* contact */
+const sel=new Set(),send=$('send');
+$('opts').querySelectorAll('button').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);on?sel.add(b.dataset.t):sel.delete(b.dataset.t);
+  send.href='mailto:nnanh.fw@gmail.com'+(sel.size?'?subject='+encodeURIComponent('Project: '+[...sel].join(', ')):'')});
+$('copy').onclick=async e=>{const b=e.currentTarget,h=b.innerHTML;try{await navigator.clipboard.writeText('nnanh.fw@gmail.com');b.innerHTML=B('Copied ✓','Đã chép ✓')}catch(_){b.textContent='nnanh.fw@gmail.com'}setTimeout(()=>b.innerHTML=h,1800)};
+}
+</script>
+<script>
+{
+const B=(e,v)=>`<span class="e">${e}</span><span class="v">${v}</span>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fm=n=>Math.round(n).toLocaleString('vi-VN');
+// Sample catalogue (same as the demo sheet): code, name, unit, wholesale, retail, threshold, stock, priority, filler
+const KHO=[["SP001","Bưởi da xanh","quả",22000,25000,100,200,1,0],["SP002","Xoài cát Hòa Lộc","kg",42000,48000,10,80,1,0],["SP003","Sầu riêng Ri6","kg",110000,125000,10,50,1,0],["SP004","Táo đỏ Mỹ","quả",7000,8500,100,500,2,0],["SP005","Ổi lê Đài Loan","kg",32000,38000,10,100,2,0],["SP006","Cam sành","quả",10000,13000,100,300,2,0],["SP007","Quýt đường","quả",5000,6500,100,400,2,0],["SP008","Nhãn lồng Hưng Yên","kg",50000,58000,10,60,3,0],["SP009","Mãng cầu ta","quả",27000,32000,100,100,3,0],["SP010","Chôm chôm Java","kg",28000,33000,10,90,3,0],["SP011","Dứa mật","quả",18000,22000,100,150,3,0],["SP012","Nho đen Mỹ","kg",88000,98000,10,40,4,0],["SP013","Thanh long ruột đỏ","quả",16000,19000,100,200,4,0],["SP014","Lê Hàn Quốc","quả",20000,24000,100,120,4,0],["TRUNG01","Trứng gà trắng","quả",2500,2500,1,"",5,0],["SP015","Ổi bù (hàng bù)","kg",13000,15000,10,"",6,1]];
+const COMBO=new Map([[100000,{ten:"Combo 1",ma:"TRUNG01",sl:35,gia:2857}],[130000,{ten:"Combo 2",ma:"TRUNG01",sl:50,gia:2600}]]);
+const KW=[["thanh toan","Thanh toán"],["mua trung","Mua trứng"],["tra no","Trả nợ"],["mua oi","Mua ổi"]].sort((a,b)=>b[0].length-a[0].length);
+const noDau=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
+
+function allocate(targets,startNo){
+  const products=KHO.map(r=>({ma:r[0],ten:r[1],dvt:r[2],giaSi:r[3],giaLe:r[4]||r[3],nguong:r[5]>0?r[5]:Infinity,ton:r[6]===""?Infinity:r[6],uuTien:r[7]||999,isHangBu:!!r[8]}));
+  const hangBu=products.find(p=>p.isHangBu),prodMap={},tonAo={};
+  products.forEach(p=>{prodMap[p.ma]=p;tonAo[p.ma]=p.ton});
+  const CH=5000,kg=d=>d.toLowerCase()==="kg";
+  const giaTT=(p,sl)=>sl>=p.nguong?p.giaSi:p.giaLe,minSL=d=>kg(d)?1:10,buoc=d=>kg(d)?0.1:10;
+  const dn=(d,q)=>kg(d)?Math.round(Math.floor(q*10)/10*10)/10:Math.floor(q/10)*10;
+  const up=(d,q)=>kg(d)?Math.round(Math.ceil(q*10)/10*10)/10:Math.ceil(q/10)*10;
+  const cap=(d,q,c)=>c===Infinity?q:Math.min(q,dn(d,c));
+  function best(p,budget,c){const mn=minSL(p.dvt),b={sl:0,gia:0,tt:0};
+    for(const g of [p.giaLe,p.giaSi]){if(g<=0)continue;let q=cap(p.dvt,dn(p.dvt,budget/g),c);if(q<mn)continue;const gr=giaTT(p,q);
+      if(gr>g){q=cap(p.dvt,dn(p.dvt,budget/gr),c);if(q<mn)continue}const tt=Math.round(q*gr);if(tt>budget)continue;if(tt>b.tt){b.sl=q;b.gia=gr;b.tt=tt}}
+    return b.sl?b:null}
+  function boost(res,total,target,bu){const diff=target-total;if(diff<=0)return{res,total};
+    const i=res.findIndex(r=>r.ma===bu.ma),cur=i>=0?res[i].sl:0,curTT=i>=0?res[i].tt:0;let bp=null;
+    for(const g0 of [bu.giaLe,bu.giaSi]){const qt=cur+up(bu.dvt,diff/g0),g=giaTT(bu,qt),tt=Math.round(qt*g),nt=total-curTT+tt;
+      if(nt>=target&&nt-target<=CH){const r=[...res],row={ma:bu.ma,ten:bu.ten,dvt:bu.dvt,sl:qt,gia:g,tt};i>=0?r[i]=row:r.push(row);return{res:r,total:nt}}}
+    const capMax=cur+Math.ceil((diff+CH)/Math.min(bu.giaSi,bu.giaLe));
+    for(let q=cur+minSL(bu.dvt);q<=capMax+buoc(bu.dvt);q+=buoc(bu.dvt)){q=Math.round(q*10)/10;const g=giaTT(bu,q),tt=Math.round(q*g),nt=total-curTT+tt;
+      if(nt>=target&&nt-target<=CH&&(!bp||nt-target<bp.nt-target))bp={q,g,tt,nt}}
+    if(!bp)return{res,total};const r=[...res],row={ma:bu.ma,ten:bu.ten,dvt:bu.dvt,sl:bp.q,gia:bp.g,tt:bp.tt};
+    i>=0?r[i]=row:r.push(row);return{res:r,total:bp.nt}}
+  const grouped={};products.filter(p=>!p.isHangBu).forEach(p=>(grouped[p.uuTien]=grouped[p.uuTien]||[]).push(p));
+  const keys=Object.keys(grouped).map(Number).sort((a,b)=>a-b);
+  const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const out=[];let no=startNo;
+  targets.forEach((target,di)=>{
+    const cb=COMBO.get(target);
+    if(cb){const p=prodMap[cb.ma],tt=Math.round(cb.sl*cb.gia);out.push({no:no++,target,total:tt,combo:cb.ten,rows:[{ma:p.ma,ten:p.ten,dvt:p.dvt,sl:cb.sl,gia:cb.gia,tt}]});return}
+    const left=targets.length-di,capMap={};
+    products.forEach(p=>{const t=tonAo[p.ma];if(t===Infinity){capMap[p.ma]=Infinity;return}if(t<=0){capMap[p.ma]=0;return}const f=dn(p.dvt,t/left);capMap[p.ma]=f>=minSL(p.dvt)?f:Math.min(t,minSL(p.dvt))});
+    let ds=[];keys.forEach(k=>ds=ds.concat(shuf(grouped[k])));
+    let res=[],total=0;
+    for(const p of ds){if(total>=target)break;const c=capMap[p.ma];if(c<minSL(p.dvt))continue;const pa=best(p,target-total,c);if(!pa)continue;
+      res.push({ma:p.ma,ten:p.ten,dvt:p.dvt,sl:pa.sl,gia:pa.gia,tt:pa.tt});total+=pa.tt;if(tonAo[p.ma]!==Infinity)tonAo[p.ma]-=pa.sl}
+    for(let it=0;it<8;it++){const diff=target-total;if(Math.abs(diff)<=CH||diff<-CH)break;let bd=0,ba=null;
+      [...ds,hangBu].forEach(p=>{const i=res.findIndex(r=>r.ma===p.ma),cur=i>=0?res[i]:null,cs=cur?cur.sl:0,ct=cur?cur.tt:0,tl=tonAo[p.ma];
+        const tryQ=q=>{q=Math.round(q*10)/10;if(q<minSL(p.dvt)||q===cs)return;if(tl!==Infinity&&q-cs>tl+0.001)return;const g=giaTT(p,q),tt=Math.round(q*g),nt=total-ct+tt;
+          if(nt>target+CH)return;const d=Math.abs(diff)-Math.abs(target-nt);if(d>bd){bd=d;ba={i,p,q,g,tt}}};
+        for(const g of [p.giaLe,p.giaSi]){const raw=(target-total+ct)/g;tryQ(dn(p.dvt,raw));tryQ(up(p.dvt,raw));tryQ(dn(p.dvt,raw)+buoc(p.dvt))}});
+      if(!ba)break;const {i,p,q,g,tt}=ba,cur=i>=0?res[i]:null;
+      if(cur){if(tonAo[p.ma]!==Infinity)tonAo[p.ma]-=q-cur.sl;total=total-cur.tt+tt;res[i]={...cur,sl:q,gia:g,tt}}
+      else{res.push({ma:p.ma,ten:p.ten,dvt:p.dvt,sl:q,gia:g,tt});total+=tt;if(tonAo[p.ma]!==Infinity)tonAo[p.ma]-=q}}
+    if(total<target){const b=boost(res,total,target,hangBu);res=b.res;total=b.total}
+    out.push({no:no++,target,total,rows:res})});
+  return out}
+
+// ---- sample statement ----
+const NAMES=["KHACH A CHUYEN KHOAN","QR PAY 0921","CK MUA HOA QUA","KHACH B CK","CHUYEN TIEN","QR PAY 1147","CK NGUYEN VAN C","THANH TOAN QR"];
+function sampleDay(){
+  const rows=[],n=8+Math.floor(Math.random()*5),used=new Set();let id=48210+Math.floor(Math.random()*500);
+  const t=m=>`13/12/2026 ${String(8+Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}:${String(Math.floor(Math.random()*60)).padStart(2,'0')}`;
+  let m=10;
+  for(let i=0;i<n;i++){let a;do a=Math.round((Math.random()*1.8e6+2e5)/1e4)*1e4;while(used.has(a));used.add(a);m+=15+Math.floor(Math.random()*40);
+    rows.push({id:String(id++),time:t(m),amt:a,txt:NAMES[i%NAMES.length].replace('THANH TOAN QR','QR PAYMENT')})}
+  rows.splice(2,0,{id:String(id++),time:t(m+=7),amt:100000,txt:"QR PAY 0388"});
+  rows.splice(5,0,{id:String(id++),time:t(m+=9),amt:850000,txt:"CTY X tra no thang 11"});
+  rows.splice(7,0,{id:String(id++),time:t(m+=5),amt:-450000,txt:"Chi mua bao bi"});
+  rows.push({id:String(id++),time:t(m+=11),amt:300000,txt:"mua trung ga si"});
+  rows.sort((x,y)=>x.time.localeCompare(y.time));
+  rows.push({...rows[3]}); // duplicate line from a re-downloaded statement
+  return rows}
+
+// ---- state + render ----
+const st={step:1,stmt:sampleDay(),gd:null,inv:null,no:1001,saved:0};
+const $=id=>document.getElementById(id),out=$('out');
+function importStmt(){const seen=new Set();let dup=0;
+  st.gd=st.stmt.map(r=>{const key=r.id+'||'+r.time;if(seen.has(key)){dup++;return{...r,dup:true}}seen.add(key);
+    if(r.amt<0)return{...r,kind:'out',label:r.txt};
+    const n=noDau(r.txt),k=KW.find(([kw])=>n.includes(kw));return{...r,kind:k?'known':'q',label:k?k[1]:'❓'}});
+  st.dup=dup}
+function render(){
+  ['s1','s2','s3'].forEach((id,i)=>{const b=$(id);b.disabled=i+1>st.step+0&&!(i===0);b.toggleAttribute('aria-current',false);if(i+1===st.view)b.setAttribute('aria-current','step')});
+  const go=$('go'),hint=$('hint');
+  if(st.view===1){
+    go.innerHTML=st.gd?B('Generate invoices →','Tạo hóa đơn →'):B('Import statement','Nhập sao kê');
+    hint.innerHTML=st.gd?B(`${st.gd.filter(r=>r.kind==='q').length} unidentified payments become invoices · ${st.dup} duplicate skipped`,`${st.gd.filter(r=>r.kind==='q').length} khoản chưa rõ nội dung sẽ thành hóa đơn · bỏ qua ${st.dup} dòng trùng`):B('A sample bank statement for one day','Sao kê ngân hàng mẫu của một ngày');
+    const rows=(st.gd||st.stmt).map(r=>`<tr><td>${esc(r.id)}</td><td>${esc(r.time)}</td><td class="r">${r.amt>0?fm(r.amt):''}</td><td class="r">${r.amt<0?fm(-r.amt):''}</td><td>${esc(r.txt)}</td><td>${st.gd?(r.dup?`<span class="tag x">${B('duplicate','trùng')}</span>`:r.kind==='q'?'<span class="tag q">❓ → '+B('invoice','hóa đơn')+'</span>':r.kind==='out'?`<span class="tag">${B('money out','tiền ra')}</span>`:`<span class="tag">${esc(r.label)}</span>`):''}</td></tr>`).join('');
+    out.innerHTML=`<div class="tbl"><table><thead><tr><th>ID</th><th>${B('Time','Thời gian')}</th><th class="r">${B('In','Tiền vào')}</th><th class="r">${B('Out','Tiền ra')}</th><th>${B('Description','Nội dung')}</th><th>${st.gd?B('Result','Kết quả'):''}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
+  if(st.view===2){
+    go.innerHTML=B('Approve &amp; export →','Duyệt &amp; xuất file →');
+    const ok=st.inv.filter(d=>Math.abs(d.total-d.target)<=5000).length;
+    hint.innerHTML=B(`Generated in ${st.ms} ms`,`Tạo xong trong ${st.ms} ms`);
+    out.innerHTML=`<div class="sum"><span><b>${st.inv.length}</b>${B('invoices','hóa đơn')}</span><span><b>${ok}/${st.inv.length}</b>${B('within 5,000 đ of the payment','lệch không quá 5.000 đ so với khoản tiền')}</span><span><b>${st.inv[0].no}–${st.inv.at(-1).no}</b>${B('invoice numbers','số hóa đơn')}</span></div><div class="inv">`+
+      st.inv.map(d=>{const df=d.total-d.target;return`<div class="icard"><h4><span>#${d.no}</span><span class="diff${df<0?' neg':''}">${df>=0?'+':''}${fm(df)} đ</span></h4>${d.combo?`<div class="combo">${esc(d.combo)} · ${B('fixed egg combo','combo trứng cố định')}</div>`:''}<ul>`+
+      d.rows.map(r=>`<li><span>${esc(r.ten)} · ${String(r.sl).replace('.',',')} ${esc(r.dvt)}</span><span>${fm(r.tt)}</span></li>`).join('')+
+      `</ul><div class="tot"><span>${B('Payment','Khoản tiền')} ${fm(d.target)}</span><span>${fm(d.total)}</span></div></div>`}).join('')+'</div>';
+  }
+  if(st.view===3){
+    go.innerHTML=B('Start next batch','Làm đợt tiếp theo');
+    hint.innerHTML=B(`Saved. Next batch starts at invoice #${st.no}.`,`Đã lưu. Đợt sau bắt đầu từ hóa đơn số ${st.no}.`);
+    const lines=st.inv.flatMap(d=>d.rows.map(r=>[d.no,1,'TM/CK','BTD','Bán cho người tiêu dùng',r.ma,r.ten,r.dvt,r.sl,r.gia]));
+    st.tsv=lines.map(l=>l.join('\t')).join('\n');
+    out.innerHTML=`<p class="note">${B('Rows in the accounting software\'s import layout. A person checks them before the e-invoices are issued.','Các dòng theo đúng mẫu import của phần mềm kế toán. Có người kiểm trước khi phát hành hóa đơn điện tử.')}</p><div class="tbl"><table><thead><tr><th>${B('Inv.','Số HĐ')}</th><th>${B('Pay','HT TT')}</th><th>${B('Customer','Mã KH')}</th><th>${B('Item','Mã hàng')}</th><th>${B('Name','Tên hàng')}</th><th>${B('Unit','ĐVT')}</th><th class="r">${B('Qty','SL')}</th><th class="r">${B('Price','Đơn giá')}</th></tr></thead><tbody>`+
+      lines.slice(0,14).map(l=>`<tr><td>${l[0]}</td><td>${l[2]}</td><td>${l[3]}</td><td>${esc(l[5])}</td><td>${esc(l[6])}</td><td>${esc(l[7])}</td><td class="r">${String(l[8]).replace('.',',')}</td><td class="r">${fm(l[9])}</td></tr>`).join('')+
+      `</tbody></table></div><p class="note">${lines.length>14?B(`…and ${lines.length-14} more rows.`,`…và ${lines.length-14} dòng nữa.`):''}</p><button type="button" class="btn ghost" id="cpy">${B('Copy rows','Sao chép các dòng')}</button>`;
+    $('cpy').onclick=async e=>{try{await navigator.clipboard.writeText(st.tsv);e.currentTarget.innerHTML=B('Copied','Đã chép')}catch(_){}};
+  }
+}
+function next(){
+  if(st.view===1&&!st.gd){importStmt();st.step=1;return render()}
+  if(st.view===1){const t0=performance.now();st.inv=allocate(st.gd.filter(r=>r.kind==='q').map(r=>r.amt),st.no);st.ms=Math.max(1,Math.round(performance.now()-t0));st.step=2;st.view=2;return render()}
+  if(st.view===2){st.no=st.inv.at(-1).no+1;st.step=3;st.view=3;return render()}
+  reset()}
+function reset(){st.stmt=sampleDay();st.gd=null;st.inv=null;st.step=1;st.view=1;render()}
+st.view=1;
+$('go').addEventListener('click',next);
+$('reset').addEventListener('click',reset);
+[['s1',1],['s2',2],['s3',3]].forEach(([id,v])=>$(id).addEventListener('click',()=>{if(v<=st.step&&(v!==2||st.inv)&&(v!==3||st.step>=3)){st.view=v;render()}}));
+render();
+}
+</script>
+</body>
+</html>
