@@ -344,7 +344,7 @@ details.more[open] summary::after{transform:rotate(90deg)}
       <div class="prods" id="prods"></div>
       <div class="cart" id="cart"></div>
       <div class="ctrl">
-        <select id="cust" aria-label="Customer"><option value="walk">Khách lẻ / Walk-in</option><option value="A">Quán A (khách buôn)</option><option value="B">Cửa hàng B (khách buôn)</option></select>
+        <select id="cust" aria-label="Customer"><option value="walk">Walk-in</option><option value="A">Café A (wholesale)</option><option value="B">Store B (wholesale)</option></select>
         <div class="seg" id="pay"><button type="button" aria-pressed="true" data-p="cash"><span class="e">Cash</span><span class="v">Tiền mặt</span></button><button type="button" aria-pressed="false" data-p="transfer"><span class="e">Transfer</span><span class="v">Chuyển khoản</span></button><button type="button" aria-pressed="false" data-p="debt"><span class="e">On credit</span><span class="v">Ghi nợ</span></button></div>
       </div>
       <div class="ctrl">
@@ -558,11 +558,13 @@ $('copy').onclick=async e=>{const b=e.currentTarget,h=b.innerHTML;try{await navi
 {
 const B=(e,v)=>`<span class="e">${e}</span><span class="v">${v}</span>`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fm=n=>Math.round(n).toLocaleString('vi-VN');
+const fm=n=>{n=Math.round(n);return `<span class="e">${n.toLocaleString('en-US')}</span><span class="v">${n.toLocaleString('vi-VN')}</span>`};
 // Sample catalogue (same as the demo sheet): code, name, unit, wholesale, retail, threshold, stock, priority, filler
 const KHO=[["SP001","Bưởi da xanh","quả",22000,25000,100,200,1,0],["SP002","Xoài cát Hòa Lộc","kg",42000,48000,10,80,1,0],["SP003","Sầu riêng Ri6","kg",110000,125000,10,50,1,0],["SP004","Táo đỏ Mỹ","quả",7000,8500,100,500,2,0],["SP005","Ổi lê Đài Loan","kg",32000,38000,10,100,2,0],["SP006","Cam sành","quả",10000,13000,100,300,2,0],["SP007","Quýt đường","quả",5000,6500,100,400,2,0],["SP008","Nhãn lồng Hưng Yên","kg",50000,58000,10,60,3,0],["SP009","Mãng cầu ta","quả",27000,32000,100,100,3,0],["SP010","Chôm chôm Java","kg",28000,33000,10,90,3,0],["SP011","Dứa mật","quả",18000,22000,100,150,3,0],["SP012","Nho đen Mỹ","kg",88000,98000,10,40,4,0],["SP013","Thanh long ruột đỏ","quả",16000,19000,100,200,4,0],["SP014","Lê Hàn Quốc","quả",20000,24000,100,120,4,0],["TRUNG01","Trứng gà trắng","quả",2500,2500,1,"",5,0],["SP015","Ổi bù (hàng bù)","kg",13000,15000,10,"",6,1]];
 const COMBO=new Map([[100000,{ten:"Combo 1",ma:"TRUNG01",sl:35,gia:2857}],[130000,{ten:"Combo 2",ma:"TRUNG01",sl:50,gia:2600}]]);
-const KW=[["thanh toan","Thanh toán"],["mua trung","Mua trứng"],["tra no","Trả nợ"],["mua oi","Mua ổi"]].sort((a,b)=>b[0].length-a[0].length);
+const KW=[["thanh toan","Payment","Thanh toán"],["mua trung","Egg order","Mua trứng"],["egg order","Egg order","Mua trứng"],["tra no","Debt payment","Trả nợ"],["debt payment","Debt payment","Trả nợ"],["mua oi","Guava order","Mua ổi"]].sort((a,b)=>b[0].length-a[0].length);
+const EN={SP001:'Green-skin pomelo',SP002:'Hoa Loc mango',SP003:'Ri6 durian',SP004:'US red apple',SP005:'Taiwan guava',SP006:'King orange',SP007:'Sugar mandarin',SP008:'Hung Yen longan',SP009:'Sugar apple',SP010:'Java rambutan',SP011:'Honey pineapple',SP012:'US black grape',SP013:'Red dragon fruit',SP014:'Korean pear',TRUNG01:'White eggs',SP015:'Guava (filler item)'};
+const NM=r=>B(esc(EN[r.ma]||r.ten),esc(r.ten)),UN=d=>d==='quả'?B('pc','quả'):esc(d);
 const noDau=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
 
 function allocate(targets,startNo){
@@ -613,17 +615,17 @@ function allocate(targets,startNo){
   return out}
 
 // ---- sample statement ----
-const NAMES=["KHACH A CHUYEN KHOAN","QR PAY 0921","CK MUA HOA QUA","KHACH B CK","CHUYEN TIEN","QR PAY 1147","CK NGUYEN VAN C","THANH TOAN QR"];
+const NAMES=[["CUSTOMER A TRANSFER","KHACH A CHUYEN KHOAN"],["QR PAY 0921","QR PAY 0921"],["FRUIT PURCHASE TRANSFER","CK MUA HOA QUA"],["CUSTOMER B TRANSFER","KHACH B CK"],["MONEY TRANSFER","CHUYEN TIEN"],["QR PAY 1147","QR PAY 1147"],["TRANSFER FROM C","CK NGUYEN VAN C"],["QR PAYMENT","QR PAYMENT"]];
 function sampleDay(){
   const rows=[],n=8+Math.floor(Math.random()*5),used=new Set();let id=48210+Math.floor(Math.random()*500);
   const t=m=>`13/12/2026 ${String(8+Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}:${String(Math.floor(Math.random()*60)).padStart(2,'0')}`;
   let m=10;
   for(let i=0;i<n;i++){let a;do a=Math.round((Math.random()*1.8e6+2e5)/1e4)*1e4;while(used.has(a));used.add(a);m+=15+Math.floor(Math.random()*40);
-    rows.push({id:String(id++),time:t(m),amt:a,txt:NAMES[i%NAMES.length].replace('THANH TOAN QR','QR PAYMENT')})}
-  rows.splice(2,0,{id:String(id++),time:t(m+=7),amt:100000,txt:"QR PAY 0388"});
-  rows.splice(5,0,{id:String(id++),time:t(m+=9),amt:850000,txt:"CTY X tra no thang 11"});
-  rows.splice(7,0,{id:String(id++),time:t(m+=5),amt:-450000,txt:"Chi mua bao bi"});
-  rows.push({id:String(id++),time:t(m+=11),amt:300000,txt:"mua trung ga si"});
+    rows.push({id:String(id++),time:t(m),amt:a,en:NAMES[i%NAMES.length][0],txt:NAMES[i%NAMES.length][1]})}
+  rows.splice(2,0,{id:String(id++),time:t(m+=7),amt:100000,en:"QR PAY 0388",txt:"QR PAY 0388"});
+  rows.splice(5,0,{id:String(id++),time:t(m+=9),amt:850000,en:"COMPANY X debt payment Nov",txt:"CTY X tra no thang 11"});
+  rows.splice(7,0,{id:String(id++),time:t(m+=5),amt:-450000,en:"Packaging purchase",txt:"Chi mua bao bi"});
+  rows.push({id:String(id++),time:t(m+=11),amt:300000,en:"Wholesale egg order",txt:"mua trung ga si"});
   rows.sort((x,y)=>x.time.localeCompare(y.time));
   rows.push({...rows[3]}); // duplicate line from a re-downloaded statement
   return rows}
@@ -634,7 +636,7 @@ const $=id=>document.getElementById(id),out=$('out');
 function importStmt(){const seen=new Set();let dup=0;
   st.gd=st.stmt.map(r=>{const key=r.id+'||'+r.time;if(seen.has(key)){dup++;return{...r,dup:true}}seen.add(key);
     if(r.amt<0)return{...r,kind:'out',label:r.txt};
-    const n=noDau(r.txt),k=KW.find(([kw])=>n.includes(kw));return{...r,kind:k?'known':'q',label:k?k[1]:'❓'}});
+    const n=noDau(r.txt)+' '+noDau(r.en),k=KW.find(([kw])=>n.includes(kw));return{...r,kind:k?'known':'q',label:k?B(k[1],k[2]):'❓'}});
   st.dup=dup}
 function render(){
   ['s1','s2','s3'].forEach((id,i)=>{const b=$(id);b.disabled=i+1>st.step+0&&!(i===0);b.toggleAttribute('aria-current',false);if(i+1===st.view)b.setAttribute('aria-current','step')});
@@ -642,7 +644,7 @@ function render(){
   if(st.view===1){
     go.innerHTML=st.gd?B('Generate invoices →','Tạo hóa đơn →'):B('Import statement','Nhập sao kê');
     hint.innerHTML=st.gd?B(`${st.gd.filter(r=>r.kind==='q').length} unidentified payments become invoices · ${st.dup} duplicate skipped`,`${st.gd.filter(r=>r.kind==='q').length} khoản chưa rõ nội dung sẽ thành hóa đơn · bỏ qua ${st.dup} dòng trùng`):B('A sample bank statement for one day','Sao kê ngân hàng mẫu của một ngày');
-    const rows=(st.gd||st.stmt).map(r=>`<tr><td>${esc(r.id)}</td><td>${esc(r.time)}</td><td class="r">${r.amt>0?fm(r.amt):''}</td><td class="r">${r.amt<0?fm(-r.amt):''}</td><td>${esc(r.txt)}</td><td>${st.gd?(r.dup?`<span class="tag x">${B('duplicate','trùng')}</span>`:r.kind==='q'?'<span class="tag q">❓ → '+B('invoice','hóa đơn')+'</span>':r.kind==='out'?`<span class="tag">${B('money out','tiền ra')}</span>`:`<span class="tag">${esc(r.label)}</span>`):''}</td></tr>`).join('');
+    const rows=(st.gd||st.stmt).map(r=>`<tr><td>${esc(r.id)}</td><td>${esc(r.time)}</td><td class="r">${r.amt>0?fm(r.amt):''}</td><td class="r">${r.amt<0?fm(-r.amt):''}</td><td>${B(esc(r.en),esc(r.txt))}</td><td>${st.gd?(r.dup?`<span class="tag x">${B('duplicate','trùng')}</span>`:r.kind==='q'?'<span class="tag q">❓ → '+B('invoice','hóa đơn')+'</span>':r.kind==='out'?`<span class="tag">${B('money out','tiền ra')}</span>`:`<span class="tag">${r.label}</span>`):''}</td></tr>`).join('');
     out.innerHTML=`<div class="tbl"><table><thead><tr><th>ID</th><th>${B('Time','Thời gian')}</th><th class="r">${B('In','Tiền vào')}</th><th class="r">${B('Out','Tiền ra')}</th><th>${B('Description','Nội dung')}</th><th>${st.gd?B('Result','Kết quả'):''}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   }
   if(st.view===2){
@@ -651,16 +653,17 @@ function render(){
     hint.innerHTML=B(`Generated in ${st.ms} ms`,`Tạo xong trong ${st.ms} ms`);
     out.innerHTML=`<div class="sum"><span><b>${st.inv.length}</b>${B('invoices','hóa đơn')}</span><span><b>${ok}/${st.inv.length}</b>${B('within 5,000 đ of the payment','lệch không quá 5.000 đ so với khoản tiền')}</span><span><b>${st.inv[0].no}–${st.inv.at(-1).no}</b>${B('invoice numbers','số hóa đơn')}</span></div><div class="inv">`+
       st.inv.map(d=>{const df=d.total-d.target;return`<div class="icard"><h4><span>#${d.no}</span><span class="diff${df<0?' neg':''}">${df>=0?'+':''}${fm(df)} đ</span></h4>${d.combo?`<div class="combo">${esc(d.combo)} · ${B('fixed egg combo','combo trứng cố định')}</div>`:''}<ul>`+
-      d.rows.map(r=>`<li><span>${esc(r.ten)} · ${String(r.sl).replace('.',',')} ${esc(r.dvt)}</span><span>${fm(r.tt)}</span></li>`).join('')+
+      d.rows.map(r=>`<li><span>${NM(r)} · ${B(String(r.sl),String(r.sl).replace('.',','))} ${UN(r.dvt)}</span><span>${fm(r.tt)}</span></li>`).join('')+
       `</ul><div class="tot"><span>${B('Payment','Khoản tiền')} ${fm(d.target)}</span><span>${fm(d.total)}</span></div></div>`}).join('')+'</div>';
   }
   if(st.view===3){
     go.innerHTML=B('Start next batch','Làm đợt tiếp theo');
     hint.innerHTML=B(`Saved. Next batch starts at invoice #${st.no}.`,`Đã lưu. Đợt sau bắt đầu từ hóa đơn số ${st.no}.`);
     const lines=st.inv.flatMap(d=>d.rows.map(r=>[d.no,1,'TM/CK','BTD','Bán cho người tiêu dùng',r.ma,r.ten,r.dvt,r.sl,r.gia]));
-    st.tsv=lines.map(l=>l.join('\t')).join('\n');
+    const en=document.documentElement.lang==='en';
+    st.tsv=lines.map(l=>(en?[l[0],l[1],'Cash/Transfer',l[3],'Retail customer',l[5],EN[l[5]]||l[6],l[7]==='quả'?'pc':l[7],l[8],l[9]]:l).join('\t')).join('\n');
     out.innerHTML=`<p class="note">${B('Rows in the accounting software\'s import layout. A person checks them before the e-invoices are issued.','Các dòng theo đúng mẫu import của phần mềm kế toán. Có người kiểm trước khi phát hành hóa đơn điện tử.')}</p><div class="tbl"><table><thead><tr><th>${B('Inv.','Số HĐ')}</th><th>${B('Pay','HT TT')}</th><th>${B('Customer','Mã KH')}</th><th>${B('Item','Mã hàng')}</th><th>${B('Name','Tên hàng')}</th><th>${B('Unit','ĐVT')}</th><th class="r">${B('Qty','SL')}</th><th class="r">${B('Price','Đơn giá')}</th></tr></thead><tbody>`+
-      lines.slice(0,14).map(l=>`<tr><td>${l[0]}</td><td>${l[2]}</td><td>${l[3]}</td><td>${esc(l[5])}</td><td>${esc(l[6])}</td><td>${esc(l[7])}</td><td class="r">${String(l[8]).replace('.',',')}</td><td class="r">${fm(l[9])}</td></tr>`).join('')+
+      lines.slice(0,14).map(l=>`<tr><td>${l[0]}</td><td>${B('Cash/Transfer',l[2])}</td><td>${l[3]}</td><td>${esc(l[5])}</td><td>${NM({ma:l[5],ten:l[6]})}</td><td>${UN(l[7])}</td><td class="r">${B(String(l[8]),String(l[8]).replace('.',','))}</td><td class="r">${fm(l[9])}</td></tr>`).join('')+
       `</tbody></table></div><p class="note">${lines.length>14?B(`…and ${lines.length-14} more rows.`,`…và ${lines.length-14} dòng nữa.`):''}</p><button type="button" class="btn ghost" id="cpy">${B('Copy rows','Sao chép các dòng')}</button>`;
     $('cpy').onclick=async e=>{try{await navigator.clipboard.writeText(st.tsv);e.currentTarget.innerHTML=B('Copied','Đã chép')}catch(_){}};
   }
@@ -680,9 +683,10 @@ render();
 </script>
 <script>{
 const B=(e,v)=>`<span class="e">${e}</span><span class="v">${v}</span>`,$=id=>document.getElementById(id);
-const fm=n=>Math.round(n).toLocaleString('vi-VN');
-const P=[{id:'p1',n:'Bưởi da xanh',u:'quả',pr:45000,s:24},{id:'p2',n:'Trứng gà (vỉ 10)',u:'vỉ',pr:32000,s:40},{id:'p3',n:'Ổi lê',u:'kg',pr:25000,s:18},{id:'p4',n:'Cam sành',u:'kg',pr:30000,s:15},{id:'p5',n:'Xoài cát',u:'kg',pr:55000,s:8},{id:'p6',n:'Táo đỏ',u:'kg',pr:60000,s:5}];
-const CUST={walk:'Khách lẻ',A:'Quán A',B:'Cửa hàng B'};
+const fm=n=>{n=Math.round(n);return `<span class="e">${n.toLocaleString('en-US')}</span><span class="v">${n.toLocaleString('vi-VN')}</span>`};
+const P=[{id:'p1',n:'Bưởi da xanh',e:'Pomelo',u:'quả',ue:'pc',pr:45000,s:24},{id:'p2',n:'Trứng gà (vỉ 10)',e:'Eggs (tray of 10)',u:'vỉ',ue:'tray',pr:32000,s:40},{id:'p3',n:'Ổi lê',e:'Guava',u:'kg',ue:'kg',pr:25000,s:18},{id:'p4',n:'Cam sành',e:'King orange',u:'kg',ue:'kg',pr:30000,s:15},{id:'p5',n:'Xoài cát',e:'Mango',u:'kg',ue:'kg',pr:55000,s:8},{id:'p6',n:'Táo đỏ',e:'Red apple',u:'kg',ue:'kg',pr:60000,s:5}];
+const CUSTV={walk:'Khách lẻ',A:'Quán A',B:'Cửa hàng B'},CUSTE={walk:'Walk-in',A:'Café A',B:'Store B'},CU=c=>B(CUSTE[c],CUSTV[c]),PN=p=>B(p.e,p.n),CD=c=>B(c.replace('HĐ','INV'),c);
+const PAYN={cash:['cash','tiền mặt'],transfer:['transfer','chuyển khoản'],debt:['credit','ghi nợ']},PY=p=>B(...PAYN[p]);
 const S={role:'owner',pay:'cash',cart:new Map(),ctr:123,orders:[],inv:[],cash:[],debt:[],fresh:new Set()};
 const pad=n=>'HĐ'+String(n).padStart(6,'0');
 const stock=id=>P.find(p=>p.id===id).s;
@@ -690,41 +694,44 @@ function seg(id,key,attr){$(id).querySelectorAll('button').forEach(b=>b.onclick=
 seg('role','role','r');seg('pay','pay','p');
 function msg(t,c){const m=$('pmsg');m.className='msg '+(c||'');m.innerHTML=t}
 function draw(){
-  $('prods').innerHTML=P.map(p=>`<button type="button" class="prod${p.s<=5?' low':''}" data-id="${p.id}"><b>${p.n}</b><small>${fm(p.pr)} đ/${p.u} · ${B('stock','tồn')} ${p.s}</small></button>`).join('');
+  $('prods').innerHTML=P.map(p=>`<button type="button" class="prod${p.s<=5?' low':''}" data-id="${p.id}"><b>${PN(p)}</b><small>${fm(p.pr)} đ/${B(p.ue,p.u)} · ${B('stock','tồn')} ${p.s}</small></button>`).join('');
   $('prods').querySelectorAll('.prod').forEach(b=>b.onclick=()=>{const id=b.dataset.id,q=S.cart.get(id)||0;if(q+1>stock(id))return msg(B('Not enough stock.','Không đủ tồn kho.'),'bad');S.cart.set(id,q+1);msg('');draw()});
   const lines=[...S.cart].map(([id,q])=>{const p=P.find(x=>x.id===id);return{p,q,t:p.pr*q}}),tot=lines.reduce((a,l)=>a+l.t,0);
-  $('cart').innerHTML=lines.length?lines.map(l=>`<div class="ln"><span>${l.p.n}</span><span class="qty"><button type="button" data-d="-1" data-id="${l.p.id}" aria-label="minus">−</button>${l.q}<button type="button" data-d="1" data-id="${l.p.id}" aria-label="plus">+</button></span><span>${fm(l.t)}</span></div>`).join('')+`<div class="tt"><span>${B('Total','Tổng')}</span><span>${fm(tot)} đ</span></div>`:`<p class="note" style="margin:6px 0">${B('Cart is empty.','Giỏ hàng trống.')}</p>`;
+  $('cart').innerHTML=lines.length?lines.map(l=>`<div class="ln"><span>${PN(l.p)}</span><span class="qty"><button type="button" data-d="-1" data-id="${l.p.id}" aria-label="minus">−</button>${l.q}<button type="button" data-d="1" data-id="${l.p.id}" aria-label="plus">+</button></span><span>${fm(l.t)}</span></div>`).join('')+`<div class="tt"><span>${B('Total','Tổng')}</span><span>${fm(tot)} đ</span></div>`:`<p class="note" style="margin:6px 0">${B('Cart is empty.','Giỏ hàng trống.')}</p>`;
   $('cart').querySelectorAll('.qty button').forEach(b=>b.onclick=()=>{const id=b.dataset.id,q=(S.cart.get(id)||0)+Number(b.dataset.d);if(q>stock(id))return;q<=0?S.cart.delete(id):S.cart.set(id,q);draw()});
-  $('nextc').textContent=pad(S.ctr+1);
+  $('nextc').innerHTML=CD(pad(S.ctr+1));
   const sum=(a,f)=>a.filter(f).reduce((x,r)=>x+r.amt,0);
   $('bal').innerHTML=`<div><small>${B('Cash','Tiền mặt')}</small><b>${fm(sum(S.cash,r=>r.m==='cash'))}</b></div><div><small>${B('Bank','Ngân hàng')}</small><b>${fm(sum(S.cash,r=>r.m==='transfer'))}</b></div><div><small>${B('Receivables','Công nợ')}</small><b>${fm(sum(S.debt,()=>1))}</b></div>`;
   const L=(name,rows,f)=>`<div class="lg"><div class="h"><span>${name}</span><b>${rows.length}</b></div>${rows.length?rows.slice(-4).reverse().map(r=>`<div class="r${r.amt<0||r.q>0&&r.rev?' neg':''}${S.fresh.has(r)?' new':''}">${f(r)}</div>`).join(''):`<div class="e0">${B('empty','trống')}</div>`}</div>`;
-  $('led').innerHTML=L('orders',S.orders,o=>`<span>${o.code} · ${CUST[o.c]}${o.voided?' · voided':''}</span><span>${fm(o.tot)}</span>`)+
-    L('inventoryTx',S.inv,r=>`<span>${r.ty} · ${r.n}</span><span>${r.q>0?'+':''}${r.q}</span>`)+
-    L('cashTx',S.cash,r=>`<span>${r.ty} · ${r.m} · ${r.ref}</span><span>${r.amt>0?'+':''}${fm(r.amt)}</span>`)+
-    L('debtTx',S.debt,r=>`<span>${r.ty} · ${CUST[r.c]} · ${r.ref}</span><span>${r.amt>0?'+':''}${fm(r.amt)}</span>`);
+  $('led').innerHTML=L('orders',S.orders,o=>`<span>${CD(o.code)} · ${CU(o.c)}${o.voided?' · '+B('voided','đã hủy'):''}</span><span>${fm(o.tot)}</span>`)+
+    L('inventoryTx',S.inv,r=>`<span>${r.ty} · ${B(r.e,r.n)}</span><span>${r.q>0?'+':''}${r.q}</span>`)+
+    L('cashTx',S.cash,r=>`<span>${r.ty} · ${r.m} · ${CD(r.ref)}</span><span>${r.amt>0?'+':''}${fm(r.amt)}</span>`)+
+    L('debtTx',S.debt,r=>`<span>${r.ty} · ${CU(r.c)} · ${CD(r.ref)}</span><span>${r.amt>0?'+':''}${fm(r.amt)}</span>`);
   S.fresh.clear();
-  if(S.orders.length)$('ords').innerHTML=S.orders.slice().reverse().map(o=>`<div class="ord${o.voided?' vd':''}"><code>${o.code}</code><span class="t">${CUST[o.c]} · ${o.pay} · ${o.lines.map(l=>l.q+' '+l.n).join(', ')}</span><span>${fm(o.tot)}</span>${o.voided?`<span class="note">${B('voided','đã hủy')}</span>`:`<button type="button" data-v="${o.code}">${B('Void','Hủy')}</button>`}</div>`).join('');
+  if(S.orders.length)$('ords').innerHTML=S.orders.slice().reverse().map(o=>`<div class="ord${o.voided?' vd':''}"><code>${CD(o.code)}</code><span class="t">${CU(o.c)} · ${PY(o.pay)} · ${o.lines.map(l=>l.q+' '+B(l.e,l.n)).join(', ')}</span><span>${fm(o.tot)}</span>${o.voided?`<span class="note">${B('voided','đã hủy')}</span>`:`<button type="button" data-v="${o.code}">${B('Void','Hủy')}</button>`}</div>`).join('');
   $('ords').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>voidOrder(b.dataset.v));
 }
 $('checkout').onclick=()=>{
   if(!S.cart.size)return msg(B('Add something to the cart first.','Thêm hàng vào giỏ trước đã.'),'bad');
   if(S.pay==='debt'&&$('cust').value==='walk')return msg(B('Pick a named customer to sell on credit.','Chọn khách có tên để ghi nợ.'),'bad');
   S.ctr++;const code=pad(S.ctr),c=$('cust').value;
-  const lines=[...S.cart].map(([id,q])=>{const p=P.find(x=>x.id===id);return{id,n:p.n,q,t:p.pr*q}}),tot=lines.reduce((a,l)=>a+l.t,0);
+  const lines=[...S.cart].map(([id,q])=>{const p=P.find(x=>x.id===id);return{id,n:p.n,e:p.e,q,t:p.pr*q}}),tot=lines.reduce((a,l)=>a+l.t,0);
   const writes=2+lines.length;
-  if($('fail').checked){msg(B(`✗ Connection dropped mid-save. Batch rejected: 0 of ${writes} writes saved. Stock, cash and debt unchanged; ${code} was already issued and is simply skipped.`,`✗ Rớt mạng khi đang lưu. Batch bị từ chối: 0/${writes} lượt ghi được lưu. Kho, quỹ, công nợ không đổi; số ${code} đã cấp nên được bỏ qua.`),'bad');return draw()}
+  if($('fail').checked){msg(B(`✗ Connection dropped mid-save. Batch rejected: 0 of ${writes} writes saved. Stock, cash and debt unchanged; ${CD(code)} was already issued and is simply skipped.`,`✗ Rớt mạng khi đang lưu. Batch bị từ chối: 0/${writes} lượt ghi được lưu. Kho, quỹ, công nợ không đổi; số ${CD(code)} đã cấp nên được bỏ qua.`),'bad');return draw()}
   const o={code,c,pay:S.pay,lines,tot};S.orders.push(o);S.fresh.add(o);
-  lines.forEach(l=>{P.find(p=>p.id===l.id).s-=l.q;const r={ty:'sale',n:l.n,q:-l.q};S.inv.push(r);S.fresh.add(r)});
+  lines.forEach(l=>{P.find(p=>p.id===l.id).s-=l.q;const r={ty:'sale',n:l.n,e:l.e,q:-l.q};S.inv.push(r);S.fresh.add(r)});
   const r=S.pay==='debt'?{ty:'sale',c,amt:tot,ref:code}:{ty:'sale',m:S.pay,amt:tot,ref:code};(S.pay==='debt'?S.debt:S.cash).push(r);S.fresh.add(r);
-  S.cart.clear();msg(B(`✓ ${code} saved: ${writes} writes in one batch (orders + ${lines.length} inventoryTx + ${S.pay==='debt'?'debtTx':'cashTx'}).`,`✓ Đã lưu ${code}: ${writes} lượt ghi trong một batch (orders + ${lines.length} inventoryTx + ${S.pay==='debt'?'debtTx':'cashTx'}).`),'ok');draw()};
+  S.cart.clear();msg(B(`✓ ${CD(code)} saved: ${writes} writes in one batch (orders + ${lines.length} inventoryTx + ${S.pay==='debt'?'debtTx':'cashTx'}).`,`✓ Đã lưu ${CD(code)}: ${writes} lượt ghi trong một batch (orders + ${lines.length} inventoryTx + ${S.pay==='debt'?'debtTx':'cashTx'}).`),'ok');draw()};
 function voidOrder(code){
   if(S.role!=='owner')return msg(B('✗ permission-denied: voiding needs the orders.edit permission. Cashiers can sell but not void.','✗ permission-denied: hủy hóa đơn cần quyền orders.edit. Thu ngân bán được nhưng không hủy được.'),'bad');
   const o=S.orders.find(x=>x.code===code);if(!o||o.voided)return;
-  o.lines.forEach(l=>{P.find(p=>p.id===l.id).s+=l.q;const r={ty:'sale-revert',n:l.n,q:l.q,rev:1};S.inv.push(r);S.fresh.add(r)});
+  o.lines.forEach(l=>{P.find(p=>p.id===l.id).s+=l.q;const r={ty:'sale-revert',n:l.n,e:l.e,q:l.q,rev:1};S.inv.push(r);S.fresh.add(r)});
   const r=o.pay==='debt'?{ty:'void',c:o.c,amt:-o.tot,ref:code}:{ty:'revert',m:o.pay,amt:-o.tot,ref:code};(o.pay==='debt'?S.debt:S.cash).push(r);S.fresh.add(r);
   o.voided=true;S.fresh.add(o);
-  msg(B(`✓ ${code} voided. Nothing deleted: reversing entries restore stock and ${o.pay==='debt'?'the customer\'s debt':'the cash'}, dated to the original invoice.`,`✓ Đã hủy ${code}. Không xóa gì: bút toán đảo trả lại kho và ${o.pay==='debt'?'công nợ khách':'tiền'}, ghi vào đúng ngày hóa đơn gốc.`),'ok');draw()}
+  msg(B(`✓ ${CD(code)} voided. Nothing deleted: reversing entries restore stock and ${o.pay==='debt'?'the customer\'s debt':'the cash'}, dated to the original invoice.`,`✓ Đã hủy ${CD(code)}. Không xóa gì: bút toán đảo trả lại kho và ${o.pay==='debt'?'công nợ khách':'tiền'}, ghi vào đúng ngày hóa đơn gốc.`),'ok');draw()}
+const OPTS={walk:['Walk-in','Khách lẻ'],A:['Café A (wholesale)','Quán A (khách buôn)'],B:['Store B (wholesale)','Cửa hàng B (khách buôn)']};
+const syncOpts=()=>{const en=document.documentElement.lang!=='vi';[...$('cust').options].forEach(o=>o.textContent=OPTS[o.value][en?0:1])};
+$('lang').addEventListener('click',syncOpts);syncOpts();
 document.querySelectorAll('.dsw button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.dsw button').forEach(x=>x.setAttribute('aria-selected',x===b));$('d-inv').hidden=b.dataset.d!=='inv';$('d-pos').hidden=b.dataset.d!=='pos'});
 draw();
 }
