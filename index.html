@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ngọc Anh · Automation portfolio</title>
-<meta name="claude:search" content="A bilingual (English and Vietnamese) portfolio for a business automation and AI workflow builder, with an animated workflow diagram and live terminal log in the hero, project cards with node-flow diagrams, and a live in-browser invoice demo on sample data. Warm off-white with indigo accents, light and dark mode. Also called a résumé site or case study page.">
+<meta name="claude:search" content="A bilingual (English and Vietnamese) portfolio for a business automation and AI workflow builder, with an animated workflow diagram and live terminal log in the hero, project cards with node-flow diagrams, and live in-browser demos of an invoice tool and a sales ledger on sample data, plus side projects. Warm off-white with indigo accents, light and dark mode. Also called a résumé site or case study page.">
 <meta name="description" content="Business automation and AI workflows for SMEs: invoice export, sales ledger, AI-assisted reporting. Case studies and a live demo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -68,7 +68,7 @@ nav a.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--acc)}
   <a class="logo" href="#top"><i>NA</i>Ngọc Anh</a>
   <nav aria-label="Sections">
     <a href="#work"><span class="e">Projects</span><span class="v">Dự án</span></a>
-    <a href="#demo">Demo</a>
+    <a href="#demo">Demos</a>
     <a href="#build"><span class="e">What I build</span><span class="v">Mình làm gì</span></a>
     <a href="#how"><span class="e">Approach</span><span class="v">Cách làm</span></a>
     <a href="#contact"><span class="e">Contact</span><span class="v">Liên hệ</span></a>
@@ -206,13 +206,25 @@ details.more[open] summary::after{transform:rotate(90deg)}
 .dl ul{margin:0;padding-left:18px}.dl li{margin:3px 0}
 .log{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;background:var(--bg);border-radius:12px;padding:12px 14px;font-size:14px}
 .log b{font:500 12px var(--mono);color:var(--acc);padding-top:2px}
-@media(max-width:860px){.proj{grid-template-columns:1fr}}
+.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px}
+.sp{display:flex;flex-direction:column;padding:22px 24px;text-decoration:none;transition:transform .2s,border-color .2s}
+.sp:hover{transform:translateY(-3px);border-color:var(--acc)}
+.sp h3{font-size:22px;margin-bottom:8px}
+.sp p{color:var(--mute);font-size:15px}
+.sp .go{margin-top:auto;font-weight:600;font-size:15px;color:var(--acc)}
+@media(max-width:860px){.proj,.side{grid-template-columns:1fr}}
 </style>
 <section class="band wrap" id="work" style="padding-top:0">
   <span class="lbl">// <span class="e">featured projects</span><span class="v">dự án tiêu biểu</span></span>
   <h2><span class="e">Real systems, <em>real users</em>.</span><span class="v">Hệ thống thật, <em>người dùng thật</em>.</span></h2>
   <p class="sub"><span class="e">Company names, customers and money figures are left out on purpose. Where code was written with Claude Code, I wrote the spec, reviewed every diff, tested away from live data and debugged.</span><span class="v">Tên công ty, khách hàng, số tiền được lược bỏ có chủ đích. Phần code viết cùng Claude Code: mình viết đặc tả, đọc mọi diff, thử ngoài dữ liệu thật và tự gỡ lỗi.</span></p>
   <div class="proj" id="proj"></div>
+  <h3 style="font-size:22px;margin:46px 0 6px"><span class="e">Side projects</span><span class="v">Dự án phụ</span></h3>
+  <p class="sub" style="font-size:15.5px"><span class="e">Tools I built for my own learning, live on GitHub Pages.</span><span class="v">Công cụ mình tự xây để tự học, đang chạy trên GitHub Pages.</span></p>
+  <div class="side">
+    <a class="card sp reveal" href="https://nnanhfw.github.io/lama/"><span class="stack">HTML · JS · <span class="e">offline-first, synced progress</span><span class="v">chạy offline, đồng bộ tiến độ</span></span><h3>lama</h3><p><span class="e">A Duolingo-style flashcard app that teaches French through Chinese and Japanese through German, never through Vietnamese. Lessons, review energy, pronunciation drills and graded stories.</span><span class="v">App thẻ học kiểu Duolingo: học tiếng Pháp qua tiếng Trung và tiếng Nhật qua tiếng Đức, không giải nghĩa bằng tiếng Việt. Có bài học, năng lượng hồi bằng ôn tập, luyện phát âm và truyện theo cấp độ.</span></p><span class="go"><span class="e">Open app</span><span class="v">Mở app</span> ↗</span></a>
+    <a class="card sp reveal" href="https://nnanhfw.github.io/sblib/"><span class="stack">JS · <span class="e">113 lessons</span><span class="v">113 bài</span></span><h3>sblib</h3><p><span class="e">My self-study library for taking on dev and automation projects: project process, system architecture, data, security and AI. Every lesson is 30 minutes or less and points to an official source.</span><span class="v">Thư viện tự học để nhận dự án dev và automation: quy trình dự án, kiến trúc hệ thống, dữ liệu, bảo mật, AI. Mỗi bài tối đa 30 phút, có nguồn chính thống để đối chiếu.</span></p><span class="go"><span class="e">Open library</span><span class="v">Mở thư viện</span> ↗</span></a>
+  </div>
 </section>
 
 <style>
@@ -252,9 +264,11 @@ details.more[open] summary::after{transform:rotate(90deg)}
 <section class="band demo" id="demo" style="background:var(--sf);border-block:1px solid var(--line)">
   <div class="wrap">
     <span class="lbl">// live demo</span>
-    <h2><span class="e">Run the invoice tool <em>yourself</em>.</span><span class="v">Tự <em>chạy thử</em> tool hóa đơn.</span></h2>
-    <p class="sub"><span class="e">A browser port of the real script's logic, on a made-up fruit catalogue and bank statement. Nothing here is real business data.</span><span class="v">Bản chạy trên trình duyệt, chuyển từ logic của script thật, trên danh mục hoa quả và sao kê giả. Không có dữ liệu kinh doanh thật.</span></p>
-    <div class="card sh" style="background:var(--bg);margin-top:26px">
+    <h2><span class="e">Run my tools <em>yourself</em>.</span><span class="v">Tự <em>chạy thử</em> công cụ của mình.</span></h2>
+    <p class="sub"><span class="e">Browser ports of the real logic, on made-up products, customers and bank lines. Nothing here is real business data.</span><span class="v">Bản chạy trên trình duyệt, chuyển từ logic thật, dùng hàng hóa, khách và sao kê giả. Không có dữ liệu kinh doanh thật.</span></p>
+    <div class="dsw" role="tablist"><button type="button" role="tab" aria-selected="true" data-d="inv"><span class="e">Invoice export</span><span class="v">Xuất hóa đơn</span></button><button type="button" role="tab" aria-selected="false" data-d="pos"><span class="e">Sales ledger (POS)</span><span class="v">Sổ bán hàng (POS)</span></button></div>
+    <div class="card sh" style="background:var(--bg);margin-top:14px">
+    <div id="d-inv">
       <div class="steps" role="list">
         <button type="button" id="s1" role="listitem" aria-current="step"><b><span class="e">1 · Import</span><span class="v">1 · Nhập sao kê</span></b><small><span class="e">dedupe, tag by keyword</span><span class="v">lọc trùng, gắn nhãn</span></small></button>
         <button type="button" id="s2" role="listitem" disabled><b><span class="e">2 · Generate</span><span class="v">2 · Tạo hóa đơn</span></b><small><span class="e">fill lines from stock</span><span class="v">dựng dòng từ kho</span></small></button>
@@ -266,6 +280,89 @@ details.more[open] summary::after{transform:rotate(90deg)}
         <span class="note" id="hint"></span>
       </div>
       <div class="panel" id="out" aria-live="polite"></div>
+    </div>
+<style>
+.dsw{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--bg);margin:22px 0 0}
+.dsw button{font:500 13px var(--mono);min-height:38px;padding:0 16px;border-radius:999px;border:0;background:none;color:var(--mute);cursor:pointer}
+.dsw button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.pos{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px}
+.pos h4,.ords h4{font:500 12px var(--mono);color:var(--mute);margin:0 0 8px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--sf)}
+.seg button{font:500 13px Inter,sans-serif;min-height:36px;padding:0 12px;border:0;background:none;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--accs);color:var(--ink);box-shadow:inset 0 -2px 0 var(--acc)}
+.prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 14px}
+.prod{all:unset;box-sizing:border-box;cursor:pointer;padding:10px 12px;border-radius:12px;background:var(--sf);border:1px solid var(--line);min-height:70px;transition:border-color .15s,transform .15s}
+.prod:hover{border-color:var(--acc);transform:translateY(-1px)}
+.prod:focus-visible{outline:2px solid var(--acc)}
+.prod b{display:block;font-size:13.5px;line-height:1.3}
+.prod small{font:400 11.5px var(--mono);color:var(--mute)}
+.prod.low small{color:var(--warn)}
+.cart{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px;min-height:60px}
+.cart .ln{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:4px 0;font-size:14px;border-bottom:1px dashed var(--line)}
+.cart .ln:last-of-type{border-bottom:0}
+.qty{display:inline-flex;align-items:center;gap:4px}
+.qty button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.cart .tt{display:flex;justify-content:space-between;font-weight:600;margin-top:8px;font-size:15px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.ctrl select{font:16px Inter,sans-serif;min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--sf);color:var(--ink);padding:0 10px}
+.chk{display:inline-flex;gap:8px;align-items:center;font-size:13.5px;color:var(--mute);cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--acc)}
+.led{display:grid;gap:8px}
+.lg{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.lg .h{display:flex;justify-content:space-between;font:500 12px var(--mono);color:var(--mute);margin-bottom:4px}
+.lg .h b{color:var(--acc);font-weight:500}
+.lg .r{display:flex;justify-content:space-between;gap:8px;font:400 12px var(--mono);padding:2px 0;color:var(--ink)}
+.lg .r span:last-child{white-space:nowrap}
+.lg .r.neg span:last-child{color:var(--warn)}
+.lg .r.new{animation:flash 1.2s}
+.lg .e0{font:400 12px var(--mono);color:var(--mute)}
+@keyframes flash{0%{background:var(--accs)}100%{background:transparent}}
+.bal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bal div{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.bal small{display:block;font:400 11.5px var(--mono);color:var(--mute)}
+.bal b{font:700 16px var(--head)}
+.ctr{font:500 12.5px var(--mono);color:var(--mute);margin-bottom:8px}
+.ctr b{color:var(--ink)}
+.msg{font:400 13px var(--mono);min-height:20px;margin:8px 0 0}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--warn)}
+.ords{margin-top:14px}
+.ord{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.ord code{font:500 12.5px var(--mono)}
+.ord.vd{opacity:.55}.ord.vd .t{text-decoration:line-through}
+.ord button{font:500 12.5px var(--mono);min-height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+@media(max-width:900px){.pos{grid-template-columns:1fr}}
+@media(max-width:480px){.prods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div id="d-pos" hidden>
+  <div class="pos">
+    <div>
+      <div class="ctrl">
+        <span class="note"><span class="e">Signed in as</span><span class="v">Đăng nhập là</span></span>
+        <div class="seg" id="role"><button type="button" aria-pressed="true" data-r="owner"><span class="e">Owner</span><span class="v">Chủ</span></button><button type="button" aria-pressed="false" data-r="cashier"><span class="e">Cashier</span><span class="v">Thu ngân</span></button></div>
+      </div>
+      <h4>// <span class="e">tap products to add</span><span class="v">bấm hàng để thêm</span></h4>
+      <div class="prods" id="prods"></div>
+      <div class="cart" id="cart"></div>
+      <div class="ctrl">
+        <select id="cust" aria-label="Customer"><option value="walk">Khách lẻ / Walk-in</option><option value="A">Quán A (khách buôn)</option><option value="B">Cửa hàng B (khách buôn)</option></select>
+        <div class="seg" id="pay"><button type="button" aria-pressed="true" data-p="cash"><span class="e">Cash</span><span class="v">Tiền mặt</span></button><button type="button" aria-pressed="false" data-p="transfer"><span class="e">Transfer</span><span class="v">Chuyển khoản</span></button><button type="button" aria-pressed="false" data-p="debt"><span class="e">On credit</span><span class="v">Ghi nợ</span></button></div>
+      </div>
+      <div class="ctrl">
+        <button type="button" class="btn" id="checkout"><span class="e">Checkout</span><span class="v">Thanh toán</span></button>
+        <label class="chk"><input type="checkbox" id="fail"><span class="e">Simulate a dropped connection</span><span class="v">Giả lập rớt mạng khi lưu</span></label>
+      </div>
+      <p class="msg" id="pmsg" aria-live="polite"></p>
+    </div>
+    <div>
+      <p class="ctr"><span class="e">counters/orders (issued in a transaction)</span><span class="v">counters/orders (cấp số trong transaction)</span> · <span class="e">next</span><span class="v">số tiếp</span> <b id="nextc"></b></p>
+      <div class="bal" id="bal"></div>
+      <h4 style="margin-top:12px">// <span class="e">one checkout = one atomic batch into these ledgers</span><span class="v">một lần thanh toán = một batch ghi vào các sổ này</span></h4>
+      <div class="led" id="led"></div>
+    </div>
+  </div>
+  <div class="ords"><h4>// <span class="e">invoices · void instead of delete, with reversing entries</span><span class="v">hóa đơn · hủy thay vì xóa, có bút toán đảo</span></h4><div id="ords"><p class="note"><span class="e">No invoices yet. Sell something above.</span><span class="v">Chưa có hóa đơn. Bán thử ở trên.</span></p></div></div>
+</div>
+
     </div>
   </div>
 </section>
@@ -378,13 +475,14 @@ const P=[
   more:`<div><h4>${B('Problem','Vấn đề')}</h4>${B('Every transfer and sale had to become an e-invoice, typed and checked by hand, then re-keyed.','Mỗi khoản chuyển và đơn bán phải thành hóa đơn điện tử, gõ và soát tay, rồi nhập lại.')}</div>
   <div><h4>${B('What I built','Mình đã làm')}</h4><ul><li>${B('Reads two bank statement formats, skips duplicates, tags known payments by keyword','Đọc 2 định dạng sao kê, bỏ dòng trùng, gắn nhãn khoản đã biết theo từ khóa')}</li><li>${B('Fills invoice lines from stock by priority, wholesale/retail price threshold and a filler item','Dựng dòng hàng từ kho theo ưu tiên, ngưỡng giá sỉ/lẻ và hàng bù')}</li><li>${B('Invoice numbers continue after each saved batch; confirmations before anything destructive','Số hóa đơn nối tiếp sau mỗi lần lưu; hỏi xác nhận trước thao tác xóa')}</li></ul></div>
   <div><h4>${B('A bug I caught','Một lỗi mình bắt được')}</h4><div class="log"><b>${B('symptom','triệu chứng')}</b><span>${B('Different transfers flagged as duplicates.','Khoản khác nhau bị báo trùng.')}</span><b>${B('cause','nguyên nhân')}</b><span>${B('Duplicate check used the transaction ID alone.','Kiểm trùng chỉ dựa vào ID giao dịch.')}</span><b>${B('fix','cách sửa')}</b><span>${B('Key on ID + date + time; same-second transfers numbered (1), (2).','Khóa theo ID + ngày + giờ; khoản cùng giây đánh số (1), (2).')}</span><b>${B('prevent','phòng tránh')}</b><span>${B('Caught two days after release; a uniqueness key is now in every spec.','Bắt được 2 ngày sau triển khai; khóa chống trùng giờ có trong mọi đặc tả.')}</span></div></div>
-  <div><h4>${B('Next','Tiếp theo')}</h4>${B('Cut the remaining manual steps so the accountant only reviews the final file.','Bớt thao tác tay còn lại để kế toán chỉ duyệt file cuối.')} <a href="#demo">${B('Try the demo','Chạy thử demo')} →</a></div>`},
- {st:['live','2–3 daily users','2–3 người dùng'],flow:[['Notebook'],['Bulk entry'],['Atomic write','c'],['Cash check','h']],stack:'HTML/JS · Firebase Firestore · Claude Code · Git',
+  <div><h4>${B('Next','Tiếp theo')}</h4>${B('Cut the remaining manual steps so the accountant only reviews the final file.','Bớt thao tác tay còn lại để kế toán chỉ duyệt file cuối.')} <a href="#demo" data-open="inv">${B('Try the demo','Chạy thử demo')} →</a></div>`},
+ {st:['live','2–3 daily users','2–3 người dùng'],flow:[['Notebook'],['Bulk entry'],['Atomic write','c'],['Cash check','h']],stack:'HTML/JS · Firestore · security rules + emulator tests · Claude Code',
   t:['Sales ledger web app','Sổ bán hàng web (POS)'],kpi:['9','linked ledgers','sổ liên kết'],
   p:['One place for orders, receivables, cash, stock and purchases, replacing notebooks and scattered Excel files.','Một nơi cho đơn hàng, công nợ, quỹ, kho, nhập hàng, thay sổ tay và nhiều file Excel rời.'],
   more:`<div><h4>${B('Design decisions','Quyết định thiết kế')}</h4><ul><li>${B('One sale writes to orders, stock, cash and receivables in a single batch: all saved or nothing saved','Một đơn bán ghi vào đơn hàng, kho, quỹ, công nợ trong một batch: lưu hết hoặc không lưu gì')}</li><li>${B('Posted documents are voided, not deleted','Chứng từ đã ghi thì hủy, không xóa')}</li><li>${B('Bulk entry and an Excel review screen, because the day\'s notebook is entered next morning','Nhập hàng loạt và màn duyệt Excel, vì sổ trong ngày được nhập sáng hôm sau')}</li></ul></div>
   <div><h4>${B('My role','Vai trò')}</h4>${B('Product owner and builder: gathered bugs from users, wrote specs for Claude Code, reviewed diffs, released.','Chủ sản phẩm kiêm người build: gom lỗi, viết yêu cầu cho Claude Code, đọc diff, phát hành.')}</div>
-  <div><h4>${B('Safety gate before more users','Cổng an toàn trước khi thêm người dùng')}</h4>${B('Sign-up off, per-user roles, no deletes on documents, invoice numbers issued in a transaction, audit fields, separate staging. In progress, tracked item by item.','Tắt đăng ký, phân quyền từng người, chặn xóa chứng từ, cấp số trong transaction, trường ai-làm-lúc-nào, môi trường thử riêng. Đang làm, theo dõi từng mục.')}</div>`},
+  <div><h4>${B('Modules','Các phân hệ')}</h4>${B('POS screen, products and stock counts, invoices and customer returns, purchasing and supplier debt, customers and receivables, cash book with daily cash count, end-of-day and profit reports, staff permissions. Around 7,700 lines in one file.','Màn bán hàng, hàng hóa và kiểm kho, hóa đơn và khách trả hàng, nhập hàng và công nợ nhà cung cấp, khách hàng và công nợ, sổ quỹ và kiểm quỹ cuối ngày, báo cáo cuối ngày và lợi nhuận, phân quyền nhân viên. Khoảng 7.700 dòng trong một file.')}</div>
+  <div><h4>${B('Safety','An toàn')}</h4>${B('Default-deny security rules; owner and staff roles with per-feature permissions staff cannot raise themselves; rules tested against the Firestore emulator. Invoice numbers come from a counter inside a transaction with retries, so two devices never get the same number.','Security rules mặc định chặn hết; vai trò chủ và nhân viên với quyền theo từng tính năng, nhân viên không tự nâng quyền được; rules được test bằng Firestore emulator. Số hóa đơn cấp từ bộ đếm trong transaction có thử lại, hai máy không bao giờ trùng số.')} <a href="#demo" data-open="pos">${B('Try the POS demo','Chạy thử demo POS')} →</a></div>`},
  {st:['live','Monthly','Hằng tháng'],flow:[['Chats + sheets'],['Collect'],['Report','c'],['Audit','h']],stack:'Claude skills · Excel · cost allocation',
   t:['AI workflow for the monthly P&L','Quy trình AI báo cáo lãi lỗ tháng'],kpi:['3','agent sessions','phiên agent'],
   p:['Farm data from chat messages, photos and spreadsheets becomes a monthly profit report per product line.','Dữ liệu trang trại từ tin nhắn, ảnh, Excel thành báo cáo lãi lỗ tháng theo từng mảng.'],
@@ -447,6 +545,7 @@ const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.f
 links.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));if(t)so.observe(t)});
 addEventListener('scroll',()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;prog.style.width=(h>0?y/h*100:0)+'%';hd.classList.toggle('sc',y>8);tb.classList.toggle('on',y>900)},{passive:true});
 tb.onclick=()=>scrollTo({top:0});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-open]');if(a){const b=document.querySelector(`.dsw button[data-d="${a.dataset.open}"]`);if(b)b.click()}});
 
 /* contact */
 const sel=new Set(),send=$('send');
@@ -577,6 +676,57 @@ $('go').addEventListener('click',next);
 $('reset').addEventListener('click',reset);
 [['s1',1],['s2',2],['s3',3]].forEach(([id,v])=>$(id).addEventListener('click',()=>{if(v<=st.step&&(v!==2||st.inv)&&(v!==3||st.step>=3)){st.view=v;render()}}));
 render();
+}
+</script>
+<script>{
+const B=(e,v)=>`<span class="e">${e}</span><span class="v">${v}</span>`,$=id=>document.getElementById(id);
+const fm=n=>Math.round(n).toLocaleString('vi-VN');
+const P=[{id:'p1',n:'Bưởi da xanh',u:'quả',pr:45000,s:24},{id:'p2',n:'Trứng gà (vỉ 10)',u:'vỉ',pr:32000,s:40},{id:'p3',n:'Ổi lê',u:'kg',pr:25000,s:18},{id:'p4',n:'Cam sành',u:'kg',pr:30000,s:15},{id:'p5',n:'Xoài cát',u:'kg',pr:55000,s:8},{id:'p6',n:'Táo đỏ',u:'kg',pr:60000,s:5}];
+const CUST={walk:'Khách lẻ',A:'Quán A',B:'Cửa hàng B'};
+const S={role:'owner',pay:'cash',cart:new Map(),ctr:123,orders:[],inv:[],cash:[],debt:[],fresh:new Set()};
+const pad=n=>'HĐ'+String(n).padStart(6,'0');
+const stock=id=>P.find(p=>p.id===id).s;
+function seg(id,key,attr){$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{S[key]=b.dataset[attr];$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()})}
+seg('role','role','r');seg('pay','pay','p');
+function msg(t,c){const m=$('pmsg');m.className='msg '+(c||'');m.innerHTML=t}
+function draw(){
+  $('prods').innerHTML=P.map(p=>`<button type="button" class="prod${p.s<=5?' low':''}" data-id="${p.id}"><b>${p.n}</b><small>${fm(p.pr)} đ/${p.u} · ${B('stock','tồn')} ${p.s}</small></button>`).join('');
+  $('prods').querySelectorAll('.prod').forEach(b=>b.onclick=()=>{const id=b.dataset.id,q=S.cart.get(id)||0;if(q+1>stock(id))return msg(B('Not enough stock.','Không đủ tồn kho.'),'bad');S.cart.set(id,q+1);msg('');draw()});
+  const lines=[...S.cart].map(([id,q])=>{const p=P.find(x=>x.id===id);return{p,q,t:p.pr*q}}),tot=lines.reduce((a,l)=>a+l.t,0);
+  $('cart').innerHTML=lines.length?lines.map(l=>`<div class="ln"><span>${l.p.n}</span><span class="qty"><button type="button" data-d="-1" data-id="${l.p.id}" aria-label="minus">−</button>${l.q}<button type="button" data-d="1" data-id="${l.p.id}" aria-label="plus">+</button></span><span>${fm(l.t)}</span></div>`).join('')+`<div class="tt"><span>${B('Total','Tổng')}</span><span>${fm(tot)} đ</span></div>`:`<p class="note" style="margin:6px 0">${B('Cart is empty.','Giỏ hàng trống.')}</p>`;
+  $('cart').querySelectorAll('.qty button').forEach(b=>b.onclick=()=>{const id=b.dataset.id,q=(S.cart.get(id)||0)+Number(b.dataset.d);if(q>stock(id))return;q<=0?S.cart.delete(id):S.cart.set(id,q);draw()});
+  $('nextc').textContent=pad(S.ctr+1);
+  const sum=(a,f)=>a.filter(f).reduce((x,r)=>x+r.amt,0);
+  $('bal').innerHTML=`<div><small>${B('Cash','Tiền mặt')}</small><b>${fm(sum(S.cash,r=>r.m==='cash'))}</b></div><div><small>${B('Bank','Ngân hàng')}</small><b>${fm(sum(S.cash,r=>r.m==='transfer'))}</b></div><div><small>${B('Receivables','Công nợ')}</small><b>${fm(sum(S.debt,()=>1))}</b></div>`;
+  const L=(name,rows,f)=>`<div class="lg"><div class="h"><span>${name}</span><b>${rows.length}</b></div>${rows.length?rows.slice(-4).reverse().map(r=>`<div class="r${r.amt<0||r.q>0&&r.rev?' neg':''}${S.fresh.has(r)?' new':''}">${f(r)}</div>`).join(''):`<div class="e0">${B('empty','trống')}</div>`}</div>`;
+  $('led').innerHTML=L('orders',S.orders,o=>`<span>${o.code} · ${CUST[o.c]}${o.voided?' · voided':''}</span><span>${fm(o.tot)}</span>`)+
+    L('inventoryTx',S.inv,r=>`<span>${r.ty} · ${r.n}</span><span>${r.q>0?'+':''}${r.q}</span>`)+
+    L('cashTx',S.cash,r=>`<span>${r.ty} · ${r.m} · ${r.ref}</span><span>${r.amt>0?'+':''}${fm(r.amt)}</span>`)+
+    L('debtTx',S.debt,r=>`<span>${r.ty} · ${CUST[r.c]} · ${r.ref}</span><span>${r.amt>0?'+':''}${fm(r.amt)}</span>`);
+  S.fresh.clear();
+  if(S.orders.length)$('ords').innerHTML=S.orders.slice().reverse().map(o=>`<div class="ord${o.voided?' vd':''}"><code>${o.code}</code><span class="t">${CUST[o.c]} · ${o.pay} · ${o.lines.map(l=>l.q+' '+l.n).join(', ')}</span><span>${fm(o.tot)}</span>${o.voided?`<span class="note">${B('voided','đã hủy')}</span>`:`<button type="button" data-v="${o.code}">${B('Void','Hủy')}</button>`}</div>`).join('');
+  $('ords').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>voidOrder(b.dataset.v));
+}
+$('checkout').onclick=()=>{
+  if(!S.cart.size)return msg(B('Add something to the cart first.','Thêm hàng vào giỏ trước đã.'),'bad');
+  if(S.pay==='debt'&&$('cust').value==='walk')return msg(B('Pick a named customer to sell on credit.','Chọn khách có tên để ghi nợ.'),'bad');
+  S.ctr++;const code=pad(S.ctr),c=$('cust').value;
+  const lines=[...S.cart].map(([id,q])=>{const p=P.find(x=>x.id===id);return{id,n:p.n,q,t:p.pr*q}}),tot=lines.reduce((a,l)=>a+l.t,0);
+  const writes=2+lines.length;
+  if($('fail').checked){msg(B(`✗ Connection dropped mid-save. Batch rejected: 0 of ${writes} writes saved. Stock, cash and debt unchanged; ${code} was already issued and is simply skipped.`,`✗ Rớt mạng khi đang lưu. Batch bị từ chối: 0/${writes} lượt ghi được lưu. Kho, quỹ, công nợ không đổi; số ${code} đã cấp nên được bỏ qua.`),'bad');return draw()}
+  const o={code,c,pay:S.pay,lines,tot};S.orders.push(o);S.fresh.add(o);
+  lines.forEach(l=>{P.find(p=>p.id===l.id).s-=l.q;const r={ty:'sale',n:l.n,q:-l.q};S.inv.push(r);S.fresh.add(r)});
+  const r=S.pay==='debt'?{ty:'sale',c,amt:tot,ref:code}:{ty:'sale',m:S.pay,amt:tot,ref:code};(S.pay==='debt'?S.debt:S.cash).push(r);S.fresh.add(r);
+  S.cart.clear();msg(B(`✓ ${code} saved: ${writes} writes in one batch (orders + ${lines.length} inventoryTx + ${S.pay==='debt'?'debtTx':'cashTx'}).`,`✓ Đã lưu ${code}: ${writes} lượt ghi trong một batch (orders + ${lines.length} inventoryTx + ${S.pay==='debt'?'debtTx':'cashTx'}).`),'ok');draw()};
+function voidOrder(code){
+  if(S.role!=='owner')return msg(B('✗ permission-denied: voiding needs the orders.edit permission. Cashiers can sell but not void.','✗ permission-denied: hủy hóa đơn cần quyền orders.edit. Thu ngân bán được nhưng không hủy được.'),'bad');
+  const o=S.orders.find(x=>x.code===code);if(!o||o.voided)return;
+  o.lines.forEach(l=>{P.find(p=>p.id===l.id).s+=l.q;const r={ty:'sale-revert',n:l.n,q:l.q,rev:1};S.inv.push(r);S.fresh.add(r)});
+  const r=o.pay==='debt'?{ty:'void',c:o.c,amt:-o.tot,ref:code}:{ty:'revert',m:o.pay,amt:-o.tot,ref:code};(o.pay==='debt'?S.debt:S.cash).push(r);S.fresh.add(r);
+  o.voided=true;S.fresh.add(o);
+  msg(B(`✓ ${code} voided. Nothing deleted: reversing entries restore stock and ${o.pay==='debt'?'the customer\'s debt':'the cash'}, dated to the original invoice.`,`✓ Đã hủy ${code}. Không xóa gì: bút toán đảo trả lại kho và ${o.pay==='debt'?'công nợ khách':'tiền'}, ghi vào đúng ngày hóa đơn gốc.`),'ok');draw()}
+document.querySelectorAll('.dsw button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.dsw button').forEach(x=>x.setAttribute('aria-selected',x===b));$('d-inv').hidden=b.dataset.d!=='inv';$('d-pos').hidden=b.dataset.d!=='pos'});
+draw();
 }
 </script>
 </body>
