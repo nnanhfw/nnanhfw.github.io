@@ -152,7 +152,7 @@ nav a.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--acc)}
 </style>
 <section class="wrap" aria-label="Key numbers">
   <div class="stats">
-    <div class="card stat reveal"><div class="num"><span data-c="70">70</span>→<span data-c="20">20</span><small>min</small></div><p><span class="e">daily invoice prep after the rebuild, a person still approves every invoice</span><span class="v">chuẩn bị hóa đơn mỗi ngày sau khi làm lại, vẫn có người duyệt từng hóa đơn</span></p></div>
+    <div class="card stat reveal"><div class="num"><span data-c="70">70</span>→<span data-c="15">15</span><small>min</small></div><p><span class="e">daily invoice prep after the rebuild, a person still approves every invoice</span><span class="v">chuẩn bị hóa đơn mỗi ngày sau khi làm lại, vẫn có người duyệt từng hóa đơn</span></p></div>
     <div class="card stat reveal"><div class="num"><span data-c="250">250</span><small>+</small></div><p><span class="e">sales transactions a day, most first written by hand</span><span class="v">giao dịch bán hàng mỗi ngày, phần lớn ghi tay trước</span></p></div>
     <div class="card stat reveal"><div class="num"><span data-c="7">7</span></div><p><span class="e">business lines: farm, fruit retail and wholesale, restaurant, wedding and conference hall, karaoke, café, pool</span><span class="v">mảng: trang trại, nông sản buôn/lẻ, nhà hàng, hội trường tiệc cưới, karaoke, cafe, bể bơi</span></p></div>
     <div class="card stat reveal"><div class="num"><span data-c="9">9</span></div><p><span class="e">linked ledgers in the sales app: orders, stock, cash, receivables and more</span><span class="v">sổ liên kết trong app bán hàng: đơn, kho, quỹ, công nợ…</span></p></div>
@@ -470,7 +470,7 @@ $('svc').innerHTML=svc.map((s,i)=>`<div class="card sv reveal"><span class="k">0
 const flow=a=>a.map(([t,c])=>`<span class="chip${c?' '+c:''}">${t}</span>`).join('<span class="ar">→</span>');
 const P=[
  {st:['live','In daily use','Đang dùng hằng ngày'],flow:[['Bank file'],['Rules','c'],['Excel import'],['Approve','h']],stack:'Google Sheets · Apps Script · Excel import',
-  t:['Invoice export automation','Tự động hóa xuất hóa đơn'],kpi:['70′ → 20′','per day','mỗi ngày'],
+  t:['Invoice export automation','Tự động hóa xuất hóa đơn'],kpi:['70′ → 15′','per day','mỗi ngày'],
   p:['Turns each day\'s bank statement into invoice lines in the accounting software\'s import layout.','Biến sao kê mỗi ngày thành dòng hóa đơn đúng mẫu import của phần mềm kế toán.'],
   more:`<div><h4>${B('Problem','Vấn đề')}</h4>${B('Every transfer and sale had to become an e-invoice, typed and checked by hand, then re-keyed.','Mỗi khoản chuyển và đơn bán phải thành hóa đơn điện tử, gõ và soát tay, rồi nhập lại.')}</div>
   <div><h4>${B('What I built','Mình đã làm')}</h4><ul><li>${B('Reads two bank statement formats, skips duplicates, tags known payments by keyword','Đọc 2 định dạng sao kê, bỏ dòng trùng, gắn nhãn khoản đã biết theo từ khóa')}</li><li>${B('Fills invoice lines from stock by priority, wholesale/retail price threshold and a filler item','Dựng dòng hàng từ kho theo ưu tiên, ngưỡng giá sỉ/lẻ và hàng bù')}</li><li>${B('Invoice numbers continue after each saved batch; confirmations before anything destructive','Số hóa đơn nối tiếp sau mỗi lần lưu; hỏi xác nhận trước thao tác xóa')}</li></ul></div>
@@ -512,7 +512,7 @@ const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 if(RM)document.getElementById('flow').pauseAnimations();
 
 /* rotating headline */
-const ROT={en:['cut 70 minutes to 20.','keep the books honest.','people actually use.','run while I sleep.'],vi:['rút 70 phút còn 20.','giữ sổ sách minh bạch.','mọi người dùng thật.','tự chạy khi mình ngủ.']};
+const ROT={en:['cut 70 minutes to 15.','keep the books honest.','people actually use.','run while I sleep.'],vi:['rút 70 phút còn 15.','giữ sổ sách minh bạch.','mọi người dùng thật.','tự chạy khi mình ngủ.']};
 let ri=0,ci=0,del=false,rt;const rot=$('rot');
 function tick(){const list=ROT[root.lang]||ROT.en,w=list[ri%list.length];
   if(RM){rot.textContent=w;return}
